@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f1f7ff"><title>PokéRoutine v1.7.197 | 포켓몬 트레이닝 RPG</title><meta name="description" content="매일의 퀘스트로 포인트를 모아 포켓몬을 포획하고 도감을 채우는 비공식 개인용 웹앱"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f1f7ff"><title>PokéRoutine v1.7.198 | 포켓몬 트레이닝 RPG</title><meta name="description" content="매일의 퀘스트로 포인트를 모아 포켓몬을 포획하고 도감을 채우는 비공식 개인용 웹앱"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#061126;--card:#102344;--card2:#182e53;--line:#314465;--cream:#f4f6fb;--sub:#a5b8d5;--gold:#ffc955;--blue:#65b5ff;--green:#5ee5b4;--rose:#ff86ba}
@@ -6072,7 +6072,16 @@ html[data-theme="light"] .smart197-hub-group,html[data-theme="light"] .smart197-
 @media(max-width:550px){.smart197-shard-row{display:grid;grid-template-columns:36px minmax(0,1fr)}.smart197-shard-row button{grid-column:1/-1;width:100%}}
 @media(max-width:390px){.smart197-shard-row{flex-wrap:wrap}.smart197-shard-row button{width:100%}.smart197-draw-grid{gap:5px}.smart197-draw-grid>div{padding:7px 5px}.smart197-draw-grid b{font-size:11px}.smart197-draw-grid button{font-size:10px;padding:6px 3px}}
 </style>
-</head><body><div id="app"><div class="orb a"></div><div class="orb b"></div><div class="fever-global-banner" id="feverStatus" hidden></div><div class="pr-persistent-clock" id="prPersistentClock" role="group" aria-label="현재 날짜와 시간 및 날씨" hidden><span class="pr-clock-date" id="prClockDate"></span><time class="pr-clock-time" id="prClockTime" aria-live="off"></time><button type="button" class="pr-weather-chip" id="prWeatherChip" onclick="openWeatherPopup()" aria-label="날씨 상세 보기" title="날씨 상세 보기" hidden>🌤️ --°</button></div><main class="main" id="view"></main><nav class="tabnav" id="nav" aria-label="앱 하단 메뉴"></nav><button id="navToggle" class="nav-toggle" type="button" onclick="toggleNav()" aria-controls="nav" aria-expanded="true" aria-label="하단 메뉴 접기">⌄ 메뉴 접기</button></div><div id="popup"></div><input class="backup-file" type="file" id="backupInput" accept=".json,application/json" multiple onchange="importDataFile(event)" aria-label="포켓몬 루틴 백업 파일 불러오기"><script>
+<style id="streak198-clarity-css">
+.streak196-comeback-explain{line-height:1.75;overflow-wrap:anywhere;word-break:keep-all;border-left:3px solid #44a99c;font-weight:700;padding:9px 10px}
+.streak196-summary-stats{line-height:1.7;overflow-wrap:anywhere}
+.streak196-milestone-title{flex-wrap:wrap;align-items:center;line-height:1.5}
+.streak196-milestone-title small{white-space:normal;text-align:right}
+.streak196-milestone .streak196-state{font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.streak196-two section p{overflow-wrap:anywhere;word-break:keep-all}
+@media(max-width:390px){.streak196-summary-stats{font-size:11px}.streak196-two section{padding:9px}}
+html[data-theme="light"] .streak196-comeback-explain{color:#1f5160;background:#e6f6f4}
+</style></head><body><div id="app"><div class="orb a"></div><div class="orb b"></div><div class="fever-global-banner" id="feverStatus" hidden></div><div class="pr-persistent-clock" id="prPersistentClock" role="group" aria-label="현재 날짜와 시간 및 날씨" hidden><span class="pr-clock-date" id="prClockDate"></span><time class="pr-clock-time" id="prClockTime" aria-live="off"></time><button type="button" class="pr-weather-chip" id="prWeatherChip" onclick="openWeatherPopup()" aria-label="날씨 상세 보기" title="날씨 상세 보기" hidden>🌤️ --°</button></div><main class="main" id="view"></main><nav class="tabnav" id="nav" aria-label="앱 하단 메뉴"></nav><button id="navToggle" class="nav-toggle" type="button" onclick="toggleNav()" aria-controls="nav" aria-expanded="true" aria-label="하단 메뉴 접기">⌄ 메뉴 접기</button></div><div id="popup"></div><input class="backup-file" type="file" id="backupInput" accept=".json,application/json" multiple onchange="importDataFile(event)" aria-label="포켓몬 루틴 백업 파일 불러오기"><script>
 'use strict';
 // v1.7.147: Styled, queued in-app dialogs. Keep DOM outside #app so render() never destroys a pending answer.
 const appDialogQueue=[];let appDialogBusy=false;
@@ -8839,7 +8848,7 @@ function beginGame(e){
  }
  startUnlocked=true;render();
 }
-function renderOldStartScreen(){return `<section class="start-screen" aria-label="게임 시작 잠금"><div class="start-art">⚡🎮</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.197')}</div><h1>모험 시작하기</h1><p>게임을 시작하려면 관리자 비밀번호를 입력하세요.<br>기억된 로그인이 없다면 시작할 때 관리자 비밀번호를 입력합니다.</p><form class="qform" onsubmit="beginGame(event)"><label for="startAdminCode">관리자 비밀번호</label><input id="startAdminCode" class="qentry" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="관리자 비밀번호"><button class="modal-btn" type="submit">🔓 게임 시작</button></form><button type="button" class="modal-btn secondary" onclick="openMasterRecovery()">🔑 관리자 비밀번호를 잊으셨나요?</button><p class="pin-help">관리자 비밀번호를 잊었다면 복구 메뉴에서 마스터 비밀번호로 재설정할 수 있습니다. 관리자 메뉴와 상세 매뉴얼은 게임 시작 후 별도 관리자 로그인 시 열립니다. 포인트·도감·퀘스트 기록은 이 잠금 때문에 삭제되지 않습니다.</p></section>`}
+function renderOldStartScreen(){return `<section class="start-screen" aria-label="게임 시작 잠금"><div class="start-art">⚡🎮</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.198')}</div><h1>모험 시작하기</h1><p>게임을 시작하려면 관리자 비밀번호를 입력하세요.<br>기억된 로그인이 없다면 시작할 때 관리자 비밀번호를 입력합니다.</p><form class="qform" onsubmit="beginGame(event)"><label for="startAdminCode">관리자 비밀번호</label><input id="startAdminCode" class="qentry" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="관리자 비밀번호"><button class="modal-btn" type="submit">🔓 게임 시작</button></form><button type="button" class="modal-btn secondary" onclick="openMasterRecovery()">🔑 관리자 비밀번호를 잊으셨나요?</button><p class="pin-help">관리자 비밀번호를 잊었다면 복구 메뉴에서 마스터 비밀번호로 재설정할 수 있습니다. 관리자 메뉴와 상세 매뉴얼은 게임 시작 후 별도 관리자 로그인 시 열립니다. 포인트·도감·퀘스트 기록은 이 잠금 때문에 삭제되지 않습니다.</p></section>`}
 // Daily rollover only resets today's completion presentation and abandons a stale, unfinished timer.
 // Registered quests, completion history, points, XP and Pokédex are never cleared here.
 function closePreviousDayTimer(){
@@ -9052,7 +9061,7 @@ function updateQuestTimer(){
  if(zone){zone.dataset.speed=mult>=2.3?'fast':mult>=1.5?'mid':'slow';zone.classList.toggle('is-paused',state.paused)}
 }
 setInterval(updateQuestTimer,250);
-// v1.7.197 — per-quest streak / comeback milestone rewards. No retrospective grants.
+// v1.7.198 — per-quest streak / comeback milestone rewards. No retrospective grants.
 function streakSpecialDue(q,key){return questType(q)==='weekly'?scheduledOnDate(q,key):questType(q)==='daily'?scheduledOnDate(q,key):false;}
 function streakSpecialSteps(q){
  const dates=[...new Set((data.completions||[]).filter(c=>c.id===q.id&&streakSpecialDue(q,c.day)).map(c=>c.day))].sort();
@@ -9095,28 +9104,64 @@ function streakSpecialQueue(q,c){
  return awards;
 }
 function streakSpecialPending(){return (data.streakRewards?.pending||[]).filter(r=>!data.streakRewards.claims.some(c=>c.id===r.id));}
-// v1.7.197 — Explain each milestone honestly: claimed, waiting, past/not retroactive, locked.
-function streak196ComebackProgress(q){
- const runs=streakSpecialSteps(q).map(a=>a.filter(k=>k<=day())).filter(a=>a.length);
+// v1.7.198 — Explain each milestone honestly: claimed, waiting, past/not retroactive, locked.
+// v1.7.198: Separate historical comeback achievements from the LIVE restart state.
+// A missed scheduled date AFTER the last completion ends the in-progress restart.
+// Today's incomplete quest is still eligible until the local day ends.
+function streak198HasMissedScheduledDate(q,fromDay,untilDay=day()){
+ if(!fromDay||!/^\d{4}-\d{2}-\d{2}$/.test(fromDay)||!/^\d{4}-\d{2}-\d{2}$/.test(untilDay)||fromDay>=untilDay)return false;
+ const cursor=questDateObj(fromDay),end=questDateObj(untilDay);
+ cursor.setDate(cursor.getDate()+1);
+ // Stop before TODAY: an uncompleted due quest only counts as missed tomorrow.
+ // For extremely stale data, checking 370 days is enough to identify a missed
+ // scheduled day for every valid daily/weekly recurring schedule.
+ for(let i=0;cursor<end&&i<370;i++,cursor.setDate(cursor.getDate()+1)){
+  if(streakSpecialDue(q,localDayAt(cursor)))return true;
+ }
+ return false;
+}
+function streak196ComebackProgress(q,todayKey=day()){
+ const runs=streakSpecialSteps(q).map(a=>a.filter(k=>k<=todayKey)).filter(a=>a.length);
  const valid=runs.reduce((n,run,i)=>n+(i>0&&runs.slice(0,i).some(prev=>prev.length>=3)&&run.length>=3?1:0),0);
- const last=runs.at(-1)||[];
- const foundation=runs.slice(0,-1).some(run=>run.length>=3);
- const restartInProgress=foundation&&last.length>0&&last.length<3;
- return {count:valid,phase:restartInProgress?last.length:0,foundation:foundation||runs.some(run=>run.length>=3)};
+ const last=runs.at(-1)||[],lastDate=last.at(-1)||'';
+ const foundation=runs.some(run=>run.length>=3);
+ const resumed=runs.length>=2&&runs.slice(0,-1).some(run=>run.length>=3);
+ const interrupted=!!lastDate&&streak198HasMissedScheduledDate(q,lastDate,todayKey);
+ const inProgress=resumed&&last.length>0&&last.length<3&&!interrupted;
+ let state='foundation',phase=0;
+ if(!runs.length)state='not-started';
+ else if(inProgress){state='progress';phase=last.length;}
+ else if(interrupted&&resumed&&last.length<3)state='paused';
+ else if(last.length>=3&&resumed)state=interrupted?'waiting':'validated';
+ else if(foundation)state=interrupted?'waiting':'ready';
+ else state=interrupted?'waiting':'foundation';
+ return {count:valid,phase,foundation,resumed,interrupted,lastDate,lastRunCount:last.length,state};
+}
+function streak198ComebackStatus(p,q,todayKey=day()){
+ if(p.state==='progress'){
+  const nextDue=streakSpecialDue(q,todayKey)&&p.lastDate!==todayKey?' · 오늘 예정된 퀘스트 완료 대기':'';
+  return `🌱 중단 후 다시 시작해서 퀘스트 ${p.phase}/3번 완료${nextDue} · 3번 연속 완료하면 재도전 성공 1번 인정`;
+ }
+ if(p.state==='paused')return '⏸ 재시작 후 3번 연속 완료하기 전에 다시 중단됨 · 현재 재도전 진행 0/3번';
+ if(p.state==='validated')return '✅ 중단 후 재시작한 퀘스트를 3번 연속 완료해 재도전 성공으로 인정됨';
+ if(p.state==='waiting')return '🔒 이전 기록이 중단된 상태 · 다시 시작해 퀘스트 3번 연속 완료하면 재도전 성공 1번 인정';
+ if(p.state==='ready')return '✅ 최초 3번 연속 완료 기록 있음 · 이후 중단 후 다시 완료하면 재도전 도전 가능';
+ if(p.state==='not-started')return '🌱 아직 수행한 기록 없음 · 먼저 퀘스트 3번 연속 완료부터 시작';
+ return '🔒 재도전 인정 조건: 최초 3번 연속 완료 → 예정된 수행일 중단 → 다시 3번 연속 완료';
 }
 function streak196MilestoneRow(q,kind,tier,points,xp,current,highest,ledger,rules){
  const related=arr=>(arr||[]).filter(r=>r.kind===kind&&r.questId===q.id&&r.tier===tier);
  const claims=related(ledger.claims),pending=related(ledger.pending);
  const claimed=claims.length>0,awaiting=pending.length>0;
  const past=highest>=tier;
- let state='locked',label=`🔒 ${Math.max(0,tier-current)}회 남음`;
+ let state='locked',label=kind==='streak'?`🔒 퀘스트 연속 완료 ${Math.max(0,tier-current)}번 더 필요`:`🔒 재도전 성공 ${Math.max(0,tier-current)}번 더 필요`;
  if(claimed){state='claimed';label='✅ 수령 완료 · 다시 받을 수 없음';}
  else if(awaiting){state='pending';label='🎁 수령 가능 · 위에서 받기';}
  else if(past){state='past';label='📜 이전 달성 기록 · 소급 지급 없음';}
  if(rules.repeat&&claimed)label='✅ 수령 완료 · 반복 보상 설정 ON';
  const reward=claimed?claims.at(-1):awaiting?pending.at(-1):null;
  const rewardP=reward?reward.points:Math.round(points*rules.multiplier);
- return `<div class="streak196-milestone ${state}"><span class="streak196-milestone-title">${kind==='streak'?'🔥':'🌱'} ${tier}회 <small>+${format(rewardP)}P · ${format(reward?.xp??xp)}XP</small></span><span class="streak196-state">${label}</span></div>`;
+ return `<div class="streak196-milestone ${state}"><span class="streak196-milestone-title">${kind==='streak'?`🔥 퀘스트 연속 완료 ${tier}번`:`🌱 재도전 성공 누적 ${tier}번`} <small>+${format(rewardP)}P · ${format(reward?.xp??xp)}XP</small></span><span class="streak196-state">${label}</span></div>`;
 }
 function streak192ProgressHtml(){
  const rules=cleanStreakSpecial(data.rules?.streakSpecial);
@@ -9125,7 +9170,7 @@ function streak192ProgressHtml(){
  const active=questConsecutiveDays();
  const quests=(data.quests||[]).filter(q=>['daily','weekly'].includes(questType(q))&&!rules.disabledQuestIds.includes(q.id));
  if(!quests.length)return '<p class="info-line">특별 보상이 적용되는 반복 퀘스트가 없습니다.</p>';
- return `<div class="streak196-overview"><h4>📋 퀘스트별 특별 보상 현황</h4><p>✅ 수령 완료 = 이미 받았으므로 다시 받을 수 없어요 · 🎁 수령 가능 · 🔒 앞으로 달성할 보상</p>${quests.map((q,i)=>{
+ return `<div class="streak196-overview"><h4>📋 퀘스트별 특별 보상 현황</h4><p>🔥 연속 완료 횟수 = 해당 퀘스트를 예정된 날에 연달아 완료한 횟수 · 🌱 재도전 성공 횟수 = 중단 후 다시 3번 연속 완료한 횟수</p><p>✅ 수령 완료 = 다시 받을 수 없음 · 🎁 수령 가능 · 🔒 앞으로 달성할 보상 · ⏸ 재시작 후 재중단</p>${quests.map((q,i)=>{
   const days=active.get(q.id)?.days||0;
   const runs=streakSpecialSteps(q),highest=runs.reduce((max,run)=>Math.max(max,run.length),0);
   const comeback=streak196ComebackProgress(q);
@@ -9135,16 +9180,16 @@ function streak192ProgressHtml(){
   const nextComeback=STREAK_TIERS.comeback.find(([t])=>t>comeback.count&&!(qClaims.some(x=>x.kind==='comeback'&&x.tier===t)&&!rules.repeat));
   const earnedStreak=new Set(qClaims.filter(x=>x.kind==='streak').map(x=>x.tier));
   const earnedComeback=new Set(qClaims.filter(x=>x.kind==='comeback').map(x=>x.tier));
-  const parts=[earnedStreak.size?`🔥 ${[...earnedStreak].sort((a,b)=>a-b).join('·')}회 완료`:null,earnedComeback.size?`🌱 ${[...earnedComeback].sort((a,b)=>a-b).join('·')}회 완료`:null].filter(Boolean);
-  const comebackText=comeback.phase?`복귀 중 ${comeback.phase}/3회 수행`:comeback.foundation?'중단 후 3회 연속 재개하면 인정':'먼저 3회 연속 수행하면 재도전 기록 가능';
-  return `<details class="streak196-quest" ${i===0?'open':''}><summary><strong>${esc(q.title)}</strong><span class="streak196-summary-stats">🔥 연속 ${days}회 <span>·</span> 🌱 재도전 누적 ${comeback.count}회</span><small>${qPending.length?`🎁 받을 보상 ${qPending.length}개`:parts.length?`✅ 이미 받은 보상: ${esc(parts.join(' · '))}`:'특별 보상 기록을 쌓아 보세요'} · 자세히 보기</small></summary>
-   <div class="streak196-two"><section><h5>🔥 연속 수행</h5><p>${nextStreak?`다음 목표 ${nextStreak[0]}회 · ${Math.max(0,nextStreak[0]-days)}회 남음`:'현재 받을 수 있는 새로운 단계 없음'}</p><div class="streak196-track"><i style="width:${nextStreak?Math.max(0,Math.min(100,days/nextStreak[0]*100)):100}%"></i></div>${STREAK_TIERS.streak.map(([t,p,x])=>streak196MilestoneRow(q,'streak',t,p,x,days,highest,ledger,rules)).join('')}</section>
-   <section><h5>🌱 다시 시작한 기록</h5><p>유효 재도전 ${comeback.count}회 누적 · ${nextComeback?`다음 ${nextComeback[0]}회까지 ${nextComeback[0]-comeback.count}회`:'최고 단계 달성'}</p><div class="streak196-track comeback"><i style="width:${nextComeback?Math.max(0,Math.min(100,comeback.count/nextComeback[0]*100)):100}%"></i></div><p class="streak196-comeback-explain">${comebackText}</p>${STREAK_TIERS.comeback.map(([t,p,x])=>streak196MilestoneRow(q,'comeback',t,p,x,comeback.count,comeback.count,ledger,rules)).join('')}</section></div></details>`;
+  const parts=[earnedStreak.size?`🔥 연속 완료 ${[...earnedStreak].sort((a,b)=>a-b).join('·')}번 단계`:null,earnedComeback.size?`🌱 재도전 성공 ${[...earnedComeback].sort((a,b)=>a-b).join('·')}번 단계`:null].filter(Boolean);
+  const comebackText=streak198ComebackStatus(comeback,q);
+  return `<details class="streak196-quest" ${i===0?'open':''}><summary><strong>${esc(q.title)}</strong><span class="streak196-summary-stats">🔥 현재 연속 완료 ${days}번 <span>·</span> 🌱 재도전 성공 누적 ${comeback.count}번</span><small>${qPending.length?`🎁 받을 보상 ${qPending.length}개`:parts.length?`✅ 이미 받은 보상: ${esc(parts.join(' · '))}`:'특별 보상 기록을 쌓아 보세요'} · 자세히 보기</small></summary>
+   <div class="streak196-two"><section><h5>🔥 퀘스트 연속 완료 보상</h5><p>${nextStreak?`다음 목표: 퀘스트 ${nextStreak[0]}번 연속 완료 · ${Math.max(0,nextStreak[0]-days)}번 더 완료`:'현재 받을 수 있는 새로운 단계 없음'}</p><div class="streak196-track"><i style="width:${nextStreak?Math.max(0,Math.min(100,days/nextStreak[0]*100)):100}%"></i></div>${STREAK_TIERS.streak.map(([t,p,x])=>streak196MilestoneRow(q,'streak',t,p,x,days,highest,ledger,rules)).join('')}</section>
+   <section><h5>🌱 재도전 성공 보상</h5><p>중단 후 재시작해 3번 연속 완료한 재도전 성공: <b>${comeback.count}번</b> · ${nextComeback?`다음 보상은 성공 ${nextComeback[0]}번 · ${nextComeback[0]-comeback.count}번 더 필요`:'최고 단계 달성'}</p><div class="streak196-track comeback"><i style="width:${nextComeback?Math.max(0,Math.min(100,comeback.count/nextComeback[0]*100)):100}%"></i></div><p class="streak196-comeback-explain">${comebackText}</p>${STREAK_TIERS.comeback.map(([t,p,x])=>streak196MilestoneRow(q,'comeback',t,p,x,comeback.count,comeback.count,ledger,rules)).join('')}</section></div></details>`;
  }).join('')}</div><p class="streak196-footnote">※ 과거 완료 기록도 진행 통계에는 표시하지만, 특별 보상이 도입되기 전에 달성한 기록에는 소급 지급하지 않습니다. 퀘스트별 각 단계는 기본적으로 최초 1회만 수령합니다.</p>`;
 }
 function streakSpecialRewardCenter(){
  const pending=streakSpecialPending();const recent=(data.streakRewards?.claims||[]).slice(-5).reverse();
- return `<div class="streak192-hub"><div class="streak192-heading"><div><strong>🔥 연속 · 🌱 재도전 특별 보상</strong><small>퀘스트마다 달성 · 보상은 직접 받기</small></div><button type="button" class="tinybtn" onclick="streak192OpenHistory()">전체 수령 이력</button></div>${pending.length?`<div class="streak192-list">${pending.slice(0,20).map(r=>`<div class="streak192-row"><span class="streak192-emblem">${r.kind==='streak'?'🔥':'🌱'}</span><div class="streak192-info"><b>${esc(r.title)}</b><small>${r.kind==='streak'?`${r.tier}회 연속 달성`:`유효 재도전 ${r.tier}회`} · +${format(r.points)}P / +${format(r.xp)}XP</small></div><button type="button" class="reward-claim-btn" onclick="streak192Claim('${r.id}')">🎁 받기</button></div>`).join('')}</div>${pending.length>20?`<p class="info-line">대기 중인 보상 ${pending.length-20}개 더 있음 · 차례대로 받으세요</p>`:''}`:'<div class="streak196-empty">🎉 현재 받을 보상은 없어요. 아래에서 이미 받은 것과 다음 목표를 확인하세요.</div>'}${streak192ProgressHtml()}${recent.length?`<p class="streak192-recent">✅ 최근 수령: ${recent.map(r=>`${esc(r.title)} ${r.kind==='streak'?'🔥':'🌱'}${r.tier}회`).join(' · ')}</p>`:''}</div>`;
+ return `<div class="streak192-hub"><div class="streak192-heading"><div><strong>🔥 연속 · 🌱 재도전 특별 보상</strong><small>퀘스트마다 달성 · 보상은 직접 받기</small></div><button type="button" class="tinybtn" onclick="streak192OpenHistory()">전체 수령 이력</button></div>${pending.length?`<div class="streak192-list">${pending.slice(0,20).map(r=>`<div class="streak192-row"><span class="streak192-emblem">${r.kind==='streak'?'🔥':'🌱'}</span><div class="streak192-info"><b>${esc(r.title)}</b><small>${r.kind==='streak'?`퀘스트 ${r.tier}번 연속 완료`:`재도전 성공 누적 ${r.tier}번`} · +${format(r.points)}P / +${format(r.xp)}XP</small></div><button type="button" class="reward-claim-btn" onclick="streak192Claim('${r.id}')">🎁 받기</button></div>`).join('')}</div>${pending.length>20?`<p class="info-line">대기 중인 보상 ${pending.length-20}개 더 있음 · 차례대로 받으세요</p>`:''}`:'<div class="streak196-empty">🎉 현재 받을 보상은 없어요. 아래에서 이미 받은 것과 다음 목표를 확인하세요.</div>'}${streak192ProgressHtml()}${recent.length?`<p class="streak192-recent">✅ 최근 수령: ${recent.map(r=>`${esc(r.title)} ${r.kind==='streak'?'🔥':'🌱'}${r.tier}번`).join(' · ')}</p>`:''}</div>`;
 }
 function streak192Claim(id){
  if(!startUnlocked||!currentUserId||!settings.autoSave){appAlert('보상 수령은 자동 저장이 켜진 상태에서만 가능합니다.');return;}
@@ -9169,14 +9214,14 @@ function streak192Claim(id){
 function streak192HonorRows(){
  const claims=data.streakRewards?.claims||[];
  const medals=claims.filter(x=>(x.kind==='streak'&&x.tier>=60)||(x.kind==='comeback'&&x.tier>=15));
- return `<h3>🔥 퀘스트별 연속·재도전 기념 훈장</h3><p class="honor-target-info">해당 퀘스트의 특별 보상을 수령한 뒤 이곳에 기념 훈장이 표시됩니다. 기존 전시 훈장 3칸과 영구 부스트에는 영향을 주지 않습니다.</p><div class="honor-vault-grid">${medals.length?medals.map(r=>`<div class="honor-vault-item"><span class="honor-icon" aria-hidden="true">${r.kind==='streak'?'🏆':'🌱'}</span><div class="honor-text"><strong>${esc(r.title)} · ${r.kind==='streak'?'연속의 달인':'불굴의 도전자'}</strong><small>${r.kind==='streak'?r.tier+'회 연속 달성':r.tier+'번째 유효 재도전'} · ${r.day}</small></div></div>`).join(''):'<p class="honor-target-info">아직 획득한 퀘스트 기념 훈장이 없습니다.</p>'}</div>`;
+ return `<h3>🔥 퀘스트별 연속·재도전 기념 훈장</h3><p class="honor-target-info">해당 퀘스트의 특별 보상을 수령한 뒤 이곳에 기념 훈장이 표시됩니다. 기존 전시 훈장 3칸과 영구 부스트에는 영향을 주지 않습니다.</p><div class="honor-vault-grid">${medals.length?medals.map(r=>`<div class="honor-vault-item"><span class="honor-icon" aria-hidden="true">${r.kind==='streak'?'🏆':'🌱'}</span><div class="honor-text"><strong>${esc(r.title)} · ${r.kind==='streak'?'연속의 달인':'불굴의 도전자'}</strong><small>${r.kind==='streak'?'퀘스트 '+r.tier+'번 연속 완료':'재도전 성공 누적 '+r.tier+'번'} · ${r.day}</small></div></div>`).join(''):'<p class="honor-target-info">아직 획득한 퀘스트 기념 훈장이 없습니다.</p>'}</div>`;
 }
 function streak192OpenHistory(){if(!currentUserId)return;modal={type:'streak192History'};render();}
 function streak192HistoryHtml(){
  const ledger=data.streakRewards||{claims:[],pending:[]};const records=[...ledger.pending.map(x=>({...x,status:'미수령'})),...ledger.claims.map(x=>({...x,status:'수령 완료'}))].sort((a,b)=>b.at.localeCompare(a.at));
- return `<div class="overlay" onclick="modal=null;render()"><div class="modal streak192-modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><h2>🔥 퀘스트별 특별 보상</h2><p class="modal-sub">달성 당시 포인트·XP 스냅샷 · ${records.length}건</p>${records.length?records.map(r=>`<div class="streak192-history-item"><b>${r.kind==='streak'?'🔥 연속':'🌱 재도전'} ${r.tier}회 · ${esc(r.title)}</b><small>${r.day} · ${r.status} · +${format(r.points)}P / +${format(r.xp)}XP</small></div>`).join(''):'<p class="info-line">아직 특별 보상 이력이 없습니다.</p>'}<button class="modal-btn secondary" onclick="modal=null;render()">닫기</button></div></div>`;
+ return `<div class="overlay" onclick="modal=null;render()"><div class="modal streak192-modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><h2>🔥 퀘스트별 특별 보상</h2><p class="modal-sub">달성 당시 포인트·XP 스냅샷 · ${records.length}건</p>${records.length?records.map(r=>`<div class="streak192-history-item"><b>${r.kind==='streak'?`🔥 퀘스트 ${r.tier}번 연속 완료`:`🌱 재도전 성공 ${r.tier}번`} · ${esc(r.title)}</b><small>${r.day} · ${r.status} · +${format(r.points)}P / +${format(r.xp)}XP</small></div>`).join(''):'<p class="info-line">아직 특별 보상 이력이 없습니다.</p>'}<button class="modal-btn secondary" onclick="modal=null;render()">닫기</button></div></div>`;
 }
-function streak192ClaimHtml(){const r=modal.reward;return `<div class="overlay" onclick="modal=null;render()"><div class="modal streak192-modal streak192-claimed" role="dialog" aria-modal="true" onclick="event.stopPropagation()"><div class="streak192-burst">✦ ✨ ${r.kind==='streak'?'🔥':'🌱'} ✨ ✦</div><h2>${r.kind==='streak'?`${r.tier}회 연속 성공!`:`${r.tier}번째 재도전 성공!`}</h2><p class="modal-sub">${esc(r.title)} · 수령 완료</p><div class="streak192-win">+${format(r.points)} P</div><div class="streak192-win-xp">+${format(r.xp)} XP</div>${modal.giftCount?`<p>🎁 레벨 선물 ${modal.giftCount}개 획득</p>`:''}<button class="modal-btn" onclick="modal=null;render()">보상 확인</button></div></div>`;}
+function streak192ClaimHtml(){const r=modal.reward;return `<div class="overlay" onclick="modal=null;render()"><div class="modal streak192-modal streak192-claimed" role="dialog" aria-modal="true" onclick="event.stopPropagation()"><div class="streak192-burst">✦ ✨ ${r.kind==='streak'?'🔥':'🌱'} ✨ ✦</div><h2>${r.kind==='streak'?`퀘스트 ${r.tier}번 연속 완료!`:`재도전 성공 누적 ${r.tier}번!`}</h2><p class="modal-sub">${esc(r.title)} · 수령 완료</p><div class="streak192-win">+${format(r.points)} P</div><div class="streak192-win-xp">+${format(r.xp)} XP</div>${modal.giftCount?`<p>🎁 레벨 선물 ${modal.giftCount}개 획득</p>`:''}<button class="modal-btn" onclick="modal=null;render()">보상 확인</button></div></div>`;}
 function streak192SaveSettings(e){
  e.preventDefault();if(!adminUnlocked||screen!=='manual')return;
  const f=e.currentTarget,scale=Number(f.elements.rewardScale.value);if(![.5,1,2,5].includes(scale)){appAlert('배율을 확인하세요.');return;}
@@ -9186,7 +9231,7 @@ function streak192SaveSettings(e){
  if(settings.autoSave&&!saveRegistry(true)){registry=before;data=registry.users[currentUserId].data;appAlert('저장에 실패하여 설정 변경을 취소했습니다.');render();return;}
  data=registry.users[currentUserId].data;render();appAlert('특별 보상 설정을 저장했습니다. 이미 확정한 보상 금액은 변경되지 않습니다.');
 }
-function streak192AdminHtml(){const c=cleanStreakSpecial(data.rules?.streakSpecial);return `<div class="manual-section" id="m-streak-special"><h3>🔥 퀘스트별 연속·재도전 특별 보상</h3><p>기존 기본 연속 배수 유지 · 새 완료 기록부터 특별 보상 생성 · 직접 수령</p><form class="qform" onsubmit="streak192SaveSettings(event)"><label class="admin-checkbox"><input type="checkbox" name="enabled" ${c.enabled?'checked':''}> 특별 보상 활성화</label><label>마일스톤 포인트 배율<select class="qentry" name="rewardScale">${[.5,1,2,5].map(v=>`<option value="${v}" ${v===c.multiplier?'selected':''}>×${v}</option>`).join('')}</select></label><label class="admin-checkbox"><input type="checkbox" name="repeat" ${c.repeat?'checked':''}> 연속 기록을 새로 갱신한 경우 같은 마일스톤 반복 지급 (기본 OFF)</label><p class="admin-note">재도전 횟수 보상은 누적 기준 1·3·7·15·30회에 지급합니다. 재도전 1회 인정에는 이전 3회 연속 기록과 복귀 후 3회 연속 기록이 필요합니다. 기존 지급 기록은 그대로 유지됩니다.</p><h4>퀘스트별 사용 설정</h4><div class="streak192-questopts">${data.quests.filter(q=>['daily','weekly'].includes(questType(q))).map(q=>`<label><input type="checkbox" data-streak-quest value="${esc(q.id)}" ${!c.disabledQuestIds.includes(q.id)?'checked':''}><span>${esc(q.title)}</span></label>`).join('')||'<p>반복형 퀘스트가 없습니다.</p>'}</div><button class="modal-btn" type="submit">특별 보상 설정 저장</button></form><p class="admin-note">연속 3/7/14/30/60/100/365회: 100/500/1,500/5,000/10,000/20,000/100,000P. 재도전 1/3/7/15/30회: 100/500/1,500/3,000/10,000P. 각 구간 XP도 별도 지급합니다.</p></div>`;}
+function streak192AdminHtml(){const c=cleanStreakSpecial(data.rules?.streakSpecial);return `<div class="manual-section" id="m-streak-special"><h3>🔥 퀘스트별 연속·재도전 특별 보상</h3><p>기존 기본 연속 배수 유지 · 새 완료 기록부터 특별 보상 생성 · 직접 수령</p><form class="qform" onsubmit="streak192SaveSettings(event)"><label class="admin-checkbox"><input type="checkbox" name="enabled" ${c.enabled?'checked':''}> 특별 보상 활성화</label><label>마일스톤 포인트 배율<select class="qentry" name="rewardScale">${[.5,1,2,5].map(v=>`<option value="${v}" ${v===c.multiplier?'selected':''}>×${v}</option>`).join('')}</select></label><label class="admin-checkbox"><input type="checkbox" name="repeat" ${c.repeat?'checked':''}> 연속 기록을 새로 갱신한 경우 같은 마일스톤 반복 지급 (기본 OFF)</label><p class="admin-note">재도전 성공 누적 1·3·7·15·30번에 보상이 지급됩니다. 재도전 성공 1번은 '퀘스트 3번 연속 완료 → 예정된 수행일 미완료로 중단 → 다시 3번 연속 완료'를 의미합니다. 기존 지급 기록은 그대로 유지됩니다.</p><h4>퀘스트별 사용 설정</h4><div class="streak192-questopts">${data.quests.filter(q=>['daily','weekly'].includes(questType(q))).map(q=>`<label><input type="checkbox" data-streak-quest value="${esc(q.id)}" ${!c.disabledQuestIds.includes(q.id)?'checked':''}><span>${esc(q.title)}</span></label>`).join('')||'<p>반복형 퀘스트가 없습니다.</p>'}</div><button class="modal-btn" type="submit">특별 보상 설정 저장</button></form><p class="admin-note">퀘스트 연속 완료 3/7/14/30/60/100/365번: 100/500/1,500/5,000/10,000/20,000/100,000P. 재도전 성공 누적 1/3/7/15/30번: 100/500/1,500/3,000/10,000P. 각 구간 XP도 별도 지급합니다.</p></div>`;}
 function verifyQuest(e){
  e.preventDefault();
  if(!startUnlocked||!currentUserId||!['questVerify','questVerifyNormal'].includes(modal?.type))return;
@@ -13428,7 +13473,7 @@ ${POKE_REGIONS.slice(1).map(r=>{const conf=regionRule(data,r),prev=POKE_REGIONS.
 
 function oldRender(){if(!startUnlocked){document.getElementById('app').classList.add('locked');document.getElementById('nav').innerHTML='';document.getElementById('popup').innerHTML=modal?.type==='masterRecovery'?renderModal():'';document.getElementById('view').innerHTML=renderStartScreen();positionPersistentClock();updateNavigationVisibility();updateFeverVisual();cancelRewardAnimation();return}document.getElementById('app').classList.remove('locked');document.getElementById('nav').innerHTML=[['home','오늘'],['draw','뽑기'],['dex','도감'],['training','훈련'],['calendar','달력'],['stats','기록']].map(([id,txt])=>`<button type="button" class="tab ${screen===id?'active':''}" onclick="setScreen('${id}')" ${screen===id?'aria-current="page"':''}><span class="symbol" aria-hidden="true">${navIcon(id)}</span><span class="tab-label">${txt}</span></button>`).join('');document.getElementById('view').innerHTML=screen==='trainers'?renderTrainers():screen==='home'?renderHome():screen==='draw'?renderDraw():screen==='dex'?renderDex():screen==='training'?renderTraining():screen==='calendar'?renderCalendar():screen==='settings'?renderSettings():screen==='manual'?renderManual():renderStats();
  updateAppHeaderClock();document.getElementById('popup').innerHTML=renderModal()}
-function pageHeader(title,sub,extraClass=''){return `<header class="app-page-header ${extraClass}"><div class="page-header-copy"><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.197')}</div><div class="brand">${title}</div></div><div class="header-actions"><button class="top-home" onclick="setScreen('trainers')" title="사용자 성장" aria-label="트레이너 비교">👥</button><button type="button" class="top-home account-switch" onclick="logoutUser()" title="계정 전환·로그아웃" aria-label="계정 전환·로그아웃">🔄</button><button type="button" class="top-home header-home-icon" onclick="setScreen('home')" title="오늘 탭으로" aria-label="홈으로">${navIcon('home')}</button><button class="top-home header-bell" type="button" onclick="openPersonalReminders()" title="개인 알림" aria-label="개인 알림 관리">🔔</button><button class="settings-link" onclick="setScreen('settings')" title="설정" aria-label="설정">⚙️</button><button class="admin-link" aria-pressed="${adminUnlocked}" onclick="openAdmin()" title="관리자 전용 매뉴얼" aria-label="관리자">🔒</button></div></header><section class="fever-fold" id="feverFold" aria-label="피버타임 보너스" hidden><button class="fever-fold-toggle" id="feverFoldToggle" type="button" onclick="toggleFeverFold()" aria-expanded="false" aria-controls="feverFoldDetails"><span class="fever-fold-label" id="feverFoldLabel">✨ FEVER TIME 진행 중!</span><span class="fever-fold-brief" id="feverFoldBrief"></span><span class="fever-fold-arrow" aria-hidden="true">⌄</span></button><div class="fever-fold-details" id="feverFoldDetails" hidden><div><strong id="feverFoldPointBonus">🪙 포인트 +10%</strong><strong id="feverFoldXpBonus">🌟 경험치 +10%</strong></div><p id="feverFoldSchedule"></p><p id="feverFoldRemaining"></p></div></section>`}
+function pageHeader(title,sub,extraClass=''){return `<header class="app-page-header ${extraClass}"><div class="page-header-copy"><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.198')}</div><div class="brand">${title}</div></div><div class="header-actions"><button class="top-home" onclick="setScreen('trainers')" title="사용자 성장" aria-label="트레이너 비교">👥</button><button type="button" class="top-home account-switch" onclick="logoutUser()" title="계정 전환·로그아웃" aria-label="계정 전환·로그아웃">🔄</button><button type="button" class="top-home header-home-icon" onclick="setScreen('home')" title="오늘 탭으로" aria-label="홈으로">${navIcon('home')}</button><button class="top-home header-bell" type="button" onclick="openPersonalReminders()" title="개인 알림" aria-label="개인 알림 관리">🔔</button><button class="settings-link" onclick="setScreen('settings')" title="설정" aria-label="설정">⚙️</button><button class="admin-link" aria-pressed="${adminUnlocked}" onclick="openAdmin()" title="관리자 전용 매뉴얼" aria-label="관리자">🔒</button></div></header><section class="fever-fold" id="feverFold" aria-label="피버타임 보너스" hidden><button class="fever-fold-toggle" id="feverFoldToggle" type="button" onclick="toggleFeverFold()" aria-expanded="false" aria-controls="feverFoldDetails"><span class="fever-fold-label" id="feverFoldLabel">✨ FEVER TIME 진행 중!</span><span class="fever-fold-brief" id="feverFoldBrief"></span><span class="fever-fold-arrow" aria-hidden="true">⌄</span></button><div class="fever-fold-details" id="feverFoldDetails" hidden><div><strong id="feverFoldPointBonus">🪙 포인트 +10%</strong><strong id="feverFoldXpBonus">🌟 경험치 +10%</strong></div><p id="feverFoldSchedule"></p><p id="feverFoldRemaining"></p></div></section>`}
 function jumpToQuestSection(){
  if(screen!=='home')return;
  const section=document.getElementById('homeQuestSection');
@@ -14771,7 +14816,7 @@ function renderStats(){
 
 // v1.7.61: immediately reveal the caught Pokémon's identity and short fact.
 // Pure display only; never changes capture rolls, ownership, rewards or history.
-// v1.7.197 — Read-only grant confirmation at the actual capture outcome.
+// v1.7.198 — Read-only grant confirmation at the actual capture outcome.
 function capture196RewardReceipt(e){
  if(!e||!['success','fail'].includes(capturePhase))return '';
  const r=(data.draws||[]).find(x=>x.drawId===e.drawId);
@@ -15178,7 +15223,7 @@ async function logoutUser(){if(!(await appConfirm('현재 계정에서 로그아
 function renderStartScreen(){
  if(!startUnlocked)return renderOldStartScreen();
  const choices=Object.values(registry.users).filter(u=>u.enabled).sort((a,b)=>a.id.localeCompare(b.id));
- return `<section class="start-screen" aria-label="계정 로그인"><div class="start-art">🎒⚡</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.197')}</div><h1>트레이너 로그인</h1><p>관리자 시작 확인 완료 · 사용자 ID별로 독립 기록을 불러옵니다.</p><form class="qform trainer-login" onsubmit="loginUser(event)"><label for="trainerId">사용자 ID</label><select id="trainerId" name="trainerId" class="qentry" required>${choices.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (@${esc(u.id)})</option>`).join('')}</select><label for="loginPin">로그인 비밀번호</label><input class="qentry" name="loginPin" id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4~8자리" required><label class="remember-control"><input type="checkbox" name="rememberDevice" checked><span>이 기기에서 30일 동안 로그인 유지<small>선택하지 않아도 현재 탭의 새로고침은 유지됩니다. 가족 공용 기기라면 해제하세요.</small></span></label><button type="submit" class="modal-btn">게임 시작</button></form><p class="pin-help">계정 전환/로그아웃 시 로그인 상태가 삭제됩니다. 관리자 메뉴는 항상 별도 인증이 필요합니다.</p></section>`;
+ return `<section class="start-screen" aria-label="계정 로그인"><div class="start-art">🎒⚡</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.198')}</div><h1>트레이너 로그인</h1><p>관리자 시작 확인 완료 · 사용자 ID별로 독립 기록을 불러옵니다.</p><form class="qform trainer-login" onsubmit="loginUser(event)"><label for="trainerId">사용자 ID</label><select id="trainerId" name="trainerId" class="qentry" required>${choices.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (@${esc(u.id)})</option>`).join('')}</select><label for="loginPin">로그인 비밀번호</label><input class="qentry" name="loginPin" id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4~8자리" required><label class="remember-control"><input type="checkbox" name="rememberDevice" checked><span>이 기기에서 30일 동안 로그인 유지<small>선택하지 않아도 현재 탭의 새로고침은 유지됩니다. 가족 공용 기기라면 해제하세요.</small></span></label><button type="submit" class="modal-btn">게임 시작</button></form><p class="pin-help">계정 전환/로그아웃 시 로그인 상태가 삭제됩니다. 관리자 메뉴는 항상 별도 인증이 필요합니다.</p></section>`;
 }
 // Compact offline SVG icons: easy to tell the five destinations apart, even for young children.
 // Same icons on phone and tablet. Calendar numeral follows the local day on re-render.
