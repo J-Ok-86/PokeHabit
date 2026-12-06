@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f1f7ff"><title>PokéRoutine v1.7.195 | 포켓몬 트레이닝 RPG</title><meta name="description" content="매일의 퀘스트로 포인트를 모아 포켓몬을 포획하고 도감을 채우는 비공식 개인용 웹앱"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f1f7ff"><title>PokéRoutine v1.7.197 | 포켓몬 트레이닝 RPG</title><meta name="description" content="매일의 퀘스트로 포인트를 모아 포켓몬을 포획하고 도감을 채우는 비공식 개인용 웹앱"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#061126;--card:#102344;--card2:#182e53;--line:#314465;--cream:#f4f6fb;--sub:#a5b8d5;--gold:#ffc955;--blue:#65b5ff;--green:#5ee5b4;--rose:#ff86ba}
@@ -6055,7 +6055,24 @@ html[data-theme="light"] .streak192-hub{background:#f1f8ff;color:#243748;border-
 .smart195-rules{margin:14px 0;padding:13px;border:1px solid var(--line,#527095);border-radius:15px;background:var(--card,#102848);color:var(--cream,#fff);font-size:12px}.smart195-rules summary{cursor:pointer;text-align:center;font-weight:800}.smart195-rules p{line-height:1.75;font-size:11px;opacity:.87}
 html[data-theme="light"] .smart195-discovery{background:linear-gradient(120deg,#c7e9ff,#def5ee);border-color:#b2d8eb;color:#214763}html[data-theme="light"] .smart195-pity,html[data-theme="light"] .smart195-pieces,html[data-theme="light"] .smart195-rules{background:#f3f8fe;color:#25455d;border-color:#c2d5e6}
 @media(min-width:700px){.smart195-tiers{grid-template-columns:repeat(3,minmax(0,1fr))!important}.smart195-tier{padding:13px}.smart195-region-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.smart195-tier-top strong{font-size:16px}}@media(max-width:350px){.smart195-piece-row{grid-template-columns:1fr}.smart195-piece-row button{max-width:none}.smart195-tier{padding:12px}}
-</style></head><body><div id="app"><div class="orb a"></div><div class="orb b"></div><div class="fever-global-banner" id="feverStatus" hidden></div><div class="pr-persistent-clock" id="prPersistentClock" role="group" aria-label="현재 날짜와 시간 및 날씨" hidden><span class="pr-clock-date" id="prClockDate"></span><time class="pr-clock-time" id="prClockTime" aria-live="off"></time><button type="button" class="pr-weather-chip" id="prWeatherChip" onclick="openWeatherPopup()" aria-label="날씨 상세 보기" title="날씨 상세 보기" hidden>🌤️ --°</button></div><main class="main" id="view"></main><nav class="tabnav" id="nav" aria-label="앱 하단 메뉴"></nav><button id="navToggle" class="nav-toggle" type="button" onclick="toggleNav()" aria-controls="nav" aria-expanded="true" aria-label="하단 메뉴 접기">⌄ 메뉴 접기</button></div><div id="popup"></div><input class="backup-file" type="file" id="backupInput" accept=".json,application/json" multiple onchange="importDataFile(event)" aria-label="포켓몬 루틴 백업 파일 불러오기"><script>
+</style><style id="streak196-reward-progress">
+.streak196-overview{margin-top:14px}.streak196-overview h4{margin:0 0 5px;font-size:15px}.streak196-overview>p{font-size:11px;line-height:1.55;opacity:.82;margin:4px 0 10px}.streak196-quest{border:1px solid var(--line,#425b7c);border-radius:13px;margin:9px 0;overflow:hidden;background:var(--card2,#18314e)}.streak196-quest>summary{cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;padding:12px 11px}.streak196-quest>summary::marker{color:#dfb961}.streak196-quest>summary strong{font-size:13px;overflow-wrap:anywhere}.streak196-summary-stats{font-size:12px;font-weight:700;color:var(--cream,#fff);margin-left:auto;white-space:normal}.streak196-summary-stats span{opacity:.55}.streak196-quest>summary small{font-size:11px;line-height:1.6;flex:0 0 100%;color:var(--sub,#bfd4e8)}.streak196-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:9px}.streak196-two section{padding:10px;border-radius:10px;border:1px solid var(--line,#486589);min-width:0;background:var(--card,#102744)}.streak196-two h5{font-size:13px;margin:0 0 6px}.streak196-two section>p{font-size:11px;line-height:1.6;margin:5px 0 9px;opacity:.87}.streak196-track{height:7px;overflow:hidden;border-radius:20px;background:#879bb84d;margin:8px 0 12px}.streak196-track>i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#f4ac59,#edcd72)}.streak196-track.comeback>i{background:linear-gradient(90deg,#48bba1,#76dbe0)}.streak196-milestone{border-top:1px solid var(--line,#3e5778);padding:9px 0;display:flex;flex-direction:column;gap:4px}.streak196-milestone-title{font-size:12px;font-weight:800;display:flex;justify-content:space-between;gap:7px}.streak196-milestone-title small{font-size:10px;font-weight:500;white-space:nowrap}.streak196-state{font-size:10px;line-height:1.45;opacity:.85}.streak196-milestone.claimed{opacity:.62}.streak196-milestone.claimed .streak196-milestone-title{text-decoration:line-through;text-decoration-thickness:1px}.streak196-milestone.pending{background:#d7a54c1e;border-radius:7px;padding-left:6px;padding-right:6px}.streak196-milestone.pending .streak196-state{color:#ffce77;font-weight:900;opacity:1}.streak196-milestone.past{opacity:.55}.streak196-comeback-explain{padding:7px;background:#59b3ab22;border-radius:7px}.streak196-footnote{font-size:11px;line-height:1.65;margin:12px 2px;opacity:.85}.streak196-empty{border:1px dashed var(--line,#58738f);border-radius:10px;font-size:12px;line-height:1.7;padding:12px;margin:12px 0}.capture196-receipt{margin:12px 0;padding:12px;text-align:left;border:1px solid #71baa8;border-radius:12px;background:#123c4c;color:#f1fff9}.capture196-receipt>strong{display:block;font-size:14px}.capture196-receipt>p{font-size:12px;line-height:1.5;margin:6px 0}.capture196-receipt>small{font-size:10px;line-height:1.55;display:block;opacity:.8;margin-top:8px}
+@media(max-width:550px){.streak196-two{grid-template-columns:1fr}.streak196-summary-stats{margin-left:0;flex:0 0 100%}.streak196-quest>summary{gap:4px}}
+html[data-theme="light"] .streak196-quest{background:#fff;color:#243b51;border-color:#d0dfea}html[data-theme="light"] .streak196-two section{background:#f6faff;color:#294058;border-color:#d0dfea}html[data-theme="light"] .streak196-summary-stats{color:#2b495d}html[data-theme="light"] .streak196-milestone.pending .streak196-state{color:#996118}
+</style><style id="smart197-rewards-css">
+.smart197-reward-intro{font-size:12px;line-height:1.6;padding:11px;border-radius:12px;background:#568ca018;color:var(--cream,#dcecf8);margin:8px 0 12px}
+.smart197-hub-group{border:1px solid var(--line,#405d7e);border-radius:15px;margin:9px 0;background:var(--card,#142949);overflow:hidden}
+.smart197-hub-group>summary{padding:13px 12px;display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;cursor:pointer;list-style:none;font-size:13px}
+.smart197-hub-group>summary::-webkit-details-marker{display:none}.smart197-hub-group>summary>span{font-weight:900}.smart197-hub-group>summary>span:before{content:'▸ ';color:#dcb95d}.smart197-hub-group[open]>summary>span:before{content:'▾ '}.smart197-hub-group>summary small{font-size:11px;color:var(--sub,#aac2d9)}
+.smart197-hub-content{padding:2px 11px 12px}.smart197-hub-group>.streak192-hub{margin:0;border:0;border-top:1px solid var(--line,#4a6788);border-radius:0}
+.smart197-shards{padding:12px;display:grid;gap:11px}.smart197-shard-row{display:flex;align-items:center;gap:9px;background:#6bb2cb11;border:1px solid var(--line,#48627e);border-radius:12px;padding:10px;min-width:0}.smart197-shard-icon{font-size:26px;flex:0 0 auto}.smart197-shard-content{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}.smart197-shard-content strong{font-size:12px;overflow-wrap:anywhere}.smart197-shard-content em{font-style:normal;color:#e7c069}.smart197-shard-content small{font-size:10px;color:var(--sub,#a7c0db);line-height:1.4}.smart197-shard-row button{min-height:42px;min-width:94px;font-size:11px;flex:0 0 auto}.smart197-meter{display:block;height:7px;border-radius:99px;background:#8195b34a;overflow:hidden}.smart197-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#56b7a8,#e4c66e)}.smart197-shard-note{font-size:10px;line-height:1.5;color:var(--sub,#abc5df)}
+.smart197-claim-history{border-top:1px solid var(--line,#6486a6);padding-top:10px;margin-top:1px}.smart197-claim-history summary{cursor:pointer;font-size:12px;font-weight:800}.smart197-claim-history p{font-size:11px;margin:7px 0;line-height:1.4}.smart197-claim-history small{color:var(--sub,#a9c4db)}
+.smart197-draw-rewards{border:1px solid var(--line,#6486a6);background:var(--card,#162d50);border-radius:16px;padding:12px;margin:14px 0;min-width:0}.smart197-draw-head{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;margin-bottom:10px}.smart197-draw-head strong{font-size:15px}.smart197-draw-head small{font-size:11px;color:var(--sub,#afc5db)}.smart197-draw-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.smart197-draw-grid>div{background:#66aac113;border:1px solid var(--line,#425c7a);padding:10px;border-radius:12px;min-width:0}.smart197-draw-grid b{display:block;font-size:12px;margin-bottom:8px}.smart197-draw-grid button,.smart197-hub-link{width:100%;min-height:42px;border:1px solid #84acbf;border-radius:9px;background:#385f7e;color:#f2f8ff;font:800 12px system-ui;margin-top:10px}.smart197-draw-grid button:not(:disabled){background:#f4cc72;color:#233852;border-color:#edc46b}.smart197-hub-link{background:transparent;color:var(--cream,#e9f4ff);margin-top:11px}.smart197-choice-icon{font-size:38px}.smart197-choice .modal-btn{min-height:48px}
+html[data-theme="light"] .smart197-hub-group,html[data-theme="light"] .smart197-draw-rewards{background:#fff;color:#263c51;border-color:#c6d6e6}html[data-theme="light"] .smart197-reward-intro{color:#334c66;background:#ecf7ff}html[data-theme="light"] .smart197-shard-row,html[data-theme="light"] .smart197-draw-grid>div{background:#f2f8fd;border-color:#d6e1eb}html[data-theme="light"] .smart197-hub-link{color:#315578;border-color:#9db4ce}html[data-theme="light"] .smart197-shard-content em{color:#995c13}
+@media(max-width:550px){.smart197-shard-row{display:grid;grid-template-columns:36px minmax(0,1fr)}.smart197-shard-row button{grid-column:1/-1;width:100%}}
+@media(max-width:390px){.smart197-shard-row{flex-wrap:wrap}.smart197-shard-row button{width:100%}.smart197-draw-grid{gap:5px}.smart197-draw-grid>div{padding:7px 5px}.smart197-draw-grid b{font-size:11px}.smart197-draw-grid button{font-size:10px;padding:6px 3px}}
+</style>
+</head><body><div id="app"><div class="orb a"></div><div class="orb b"></div><div class="fever-global-banner" id="feverStatus" hidden></div><div class="pr-persistent-clock" id="prPersistentClock" role="group" aria-label="현재 날짜와 시간 및 날씨" hidden><span class="pr-clock-date" id="prClockDate"></span><time class="pr-clock-time" id="prClockTime" aria-live="off"></time><button type="button" class="pr-weather-chip" id="prWeatherChip" onclick="openWeatherPopup()" aria-label="날씨 상세 보기" title="날씨 상세 보기" hidden>🌤️ --°</button></div><main class="main" id="view"></main><nav class="tabnav" id="nav" aria-label="앱 하단 메뉴"></nav><button id="navToggle" class="nav-toggle" type="button" onclick="toggleNav()" aria-controls="nav" aria-expanded="true" aria-label="하단 메뉴 접기">⌄ 메뉴 접기</button></div><div id="popup"></div><input class="backup-file" type="file" id="backupInput" accept=".json,application/json" multiple onchange="importDataFile(event)" aria-label="포켓몬 루틴 백업 파일 불러오기"><script>
 'use strict';
 // v1.7.147: Styled, queued in-app dialogs. Keep DOM outside #app so render() never destroys a pending answer.
 const appDialogQueue=[];let appDialogBusy=false;
@@ -6914,8 +6931,24 @@ function openNextLevelGiftRoulette(opts={}){
  clearLevelGiftWheel();modal={type:'levelGiftRoulette',level:gift.level,destination:opts.destination||'home',goToRewards:!!opts.goToRewards};render();
  requestAnimationFrame(()=>startLevelGiftRoulette());return true;
 }
+function wheelGiftForCurrentModal(){
+ if(modal?.type==='shardGiftRoulette'){
+  const e=data?.pendingEncounter;
+  const record=(data?.draws||[]).find(r=>r.drawId===e?.drawId);
+  return e&&record?.rewardKind==='duplicate'&&record.caught&&record.new?{id:Number(e.id),rarity:e.rarity,new:true,level:'shard-'+e.drawId,drawId:e.drawId}:null;
+ }
+ return modal?.type==='levelGiftRoulette'?pendingLevelGift():null;
+}
+function openShardGiftRoulette(){
+ const e=data?.pendingEncounter;
+ const record=(data.draws||[]).find(r=>r.drawId===e?.drawId);
+ if(!e||record?.rewardKind!=='duplicate'||!e.caught||!e.new)return false;
+ clearCaptureTimers();clearLevelGiftWheel();
+ modal={type:'shardGiftRoulette',drawId:e.drawId};render();
+ requestAnimationFrame(()=>startLevelGiftRoulette());return true;
+}
 function paintLevelGiftWheel(id){
- if(!levelGiftWheelState||modal?.type!=='levelGiftRoulette')return;
+ if(!levelGiftWheelState||!['levelGiftRoulette','shardGiftRoulette'].includes(modal?.type))return;
  const ids=levelGiftWheelState.wheelIds,idx=ids.indexOf(id);if(idx<0)return;for(const [slot,monId] of [['giftWheelLeft',ids[(idx-1+ids.length)%ids.length]],['giftWheelCenter',id],['giftWheelRight',ids[(idx+1)%ids.length]]]){
   const el=document.getElementById(slot);if(!el)continue;
   // Keep the displayed names responsive even before artwork is downloaded.
@@ -6923,14 +6956,14 @@ function paintLevelGiftWheel(id){
  }
 }
 function startLevelGiftRoulette(){
- if(modal?.type!=='levelGiftRoulette')return;
- const gift=pendingLevelGift();if(!gift||gift.level!==modal.level)return;
+ if(!['levelGiftRoulette','shardGiftRoulette'].includes(modal?.type))return;
+ const gift=wheelGiftForCurrentModal();if(!gift|| (modal.type==='levelGiftRoulette'&&gift.level!==modal.level))return;
  if(levelGiftWheelState?.level===gift.level&&levelGiftWheelState.phase!=='closed')return;
  clearLevelGiftWheel();
  const wheelIds=availablePokemonIds(data);if(!wheelIds.includes(gift.id))wheelIds.push(gift.id);const state={level:gift.level,userId:currentUserId,phase:'fast',wheelIds,current:wheelIds[ri(0,wheelIds.length-1)],step:0};
  levelGiftWheelState=state;
  const cycle=()=>{
-  if(levelGiftWheelState!==state||modal?.type!=='levelGiftRoulette'||currentUserId!==state.userId)return;
+  if(levelGiftWheelState!==state||!['levelGiftRoulette','shardGiftRoulette'].includes(modal?.type)||currentUserId!==state.userId)return;
   if(state.phase!=='fast')return;
   state.current=state.wheelIds[(state.wheelIds.indexOf(state.current)+1)%state.wheelIds.length];paintLevelGiftWheel(state.current);
   levelGiftWheelTimer=setTimeout(cycle,55);
@@ -6939,8 +6972,8 @@ function startLevelGiftRoulette(){
 }
 function stopLevelGiftRoulette(){
  const state=levelGiftWheelState;
- if(!state||state.phase!=='fast'||modal?.type!=='levelGiftRoulette')return;
- const gift=pendingLevelGift();if(!gift||gift.level!==state.level||currentUserId!==state.userId)return;
+ if(!state||state.phase!=='fast'||!['levelGiftRoulette','shardGiftRoulette'].includes(modal?.type))return;
+ const gift=wheelGiftForCurrentModal();if(!gift||gift.level!==state.level||currentUserId!==state.userId)return;
  clearTimeout(levelGiftWheelTimer);state.phase='slowing';
  const button=document.getElementById('giftRouletteStop');if(button){button.disabled=true;button.textContent='⏳ 천천히 멈추는 중...';}
  const status=document.getElementById('giftRouletteStatus');if(status)status.textContent='속도가 점점 느려지고 있어요...';
@@ -6949,7 +6982,7 @@ function stopLevelGiftRoulette(){
  const wheelCount=state.wheelIds.length,fromIndex=state.wheelIds.indexOf(from),goalIndex=state.wheelIds.indexOf(gift.id);
  const totalTravel=wheelCount+(goalIndex-fromIndex+wheelCount)%wheelCount,extra=totalTravel-steps;
  const slowStep=()=>{
-  if(levelGiftWheelState!==state||modal?.type!=='levelGiftRoulette'||currentUserId!==state.userId)return;
+  if(levelGiftWheelState!==state||!['levelGiftRoulette','shardGiftRoulette'].includes(modal?.type)||currentUserId!==state.userId)return;
   state.step++;
   const k=state.step;
   const travel=k+Math.round(extra*k*(2*steps-k+1)/(steps*(steps+1)));
@@ -6971,7 +7004,21 @@ function stopLevelGiftRoulette(){
  levelGiftWheelTimer=setTimeout(slowStep,70);
 }
 function completeLevelGiftRoulette(){
- const state=levelGiftWheelState;if(!state||state.phase!=='revealed'||modal?.type!=='levelGiftRoulette')return;
+ const state=levelGiftWheelState;if(!state||state.phase!=='revealed'||!['levelGiftRoulette','shardGiftRoulette'].includes(modal?.type))return;
+ if(modal.type==='shardGiftRoulette'){
+  const e=data.pendingEncounter,record=(data.draws||[]).find(r=>r.drawId===e?.drawId);
+  if(!e||record?.rewardKind!=='duplicate'||e.id!==Number(state.current)||e.drawId!==modal.drawId||currentUserId!==state.userId)return;
+  const original=deepCopy(data),target=e.rewardReturn==='home'?'home':'draw';
+  data.pendingEncounter=null;
+  if(settings.autoSave&&!save()){
+   data=original;registry.users[currentUserId].data=data;
+   appAlert('수령 확인을 저장하지 못했습니다. 룰렛을 다시 열어 결과를 확인할 수 있습니다.');return;
+  }
+  clearLevelGiftWheel();modal=null;screen=target;render();
+  if(target==='home')requestAnimationFrame(()=>document.getElementById('rewardCenter')?.scrollIntoView({block:'start',behavior:'smooth'}));
+  return;
+ }
+
  const gift=data.levelGifts?.find(g=>g.level===state.level&&g.revealed===false);
  if(!gift||currentUserId!==state.userId)return;
  const opts={destination:modal.destination||'home',goToRewards:modal.goToRewards};
@@ -8648,7 +8695,7 @@ function cleanBackup(v){
  ensureTrainingProfile(safe);
  if(v.pendingEncounter&&typeof v.pendingEncounter==='object'){
   const e=v.pendingEncounter,id=Number(e.id);
-  if(Number.isInteger(id)&&id>=1&&id<=POKE_MAX_ID&&RARITIES.includes(e.rarity))safe.pendingEncounter={drawId:String(e.drawId||'').slice(0,100),id,rarity:e.rarity,tier:String(e.tier||'').slice(0,40),new:!!e.new,caught:!!e.caught,catchPct:boundedNumber(e.catchPct,100),wildLevel:trainNum(e.wildLevel,1,30,1),battle:cleanBattleSnapshot(e.battle,e.caught)};
+  if(Number.isInteger(id)&&id>=1&&id<=POKE_MAX_ID&&RARITIES.includes(e.rarity))safe.pendingEncounter={drawId:String(e.drawId||'').slice(0,100),id,rarity:e.rarity,tier:String(e.tier||'').slice(0,40),new:!!e.new,caught:!!e.caught,catchPct:boundedNumber(e.catchPct,100),wildLevel:trainNum(e.wildLevel,1,30,1),battle:cleanBattleSnapshot(e.battle,e.caught),rewardReturn:e.rewardReturn==='home'?'home':'draw'};
  }
  return safe;
 }
@@ -8792,7 +8839,7 @@ function beginGame(e){
  }
  startUnlocked=true;render();
 }
-function renderOldStartScreen(){return `<section class="start-screen" aria-label="게임 시작 잠금"><div class="start-art">⚡🎮</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.195')}</div><h1>모험 시작하기</h1><p>게임을 시작하려면 관리자 비밀번호를 입력하세요.<br>기억된 로그인이 없다면 시작할 때 관리자 비밀번호를 입력합니다.</p><form class="qform" onsubmit="beginGame(event)"><label for="startAdminCode">관리자 비밀번호</label><input id="startAdminCode" class="qentry" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="관리자 비밀번호"><button class="modal-btn" type="submit">🔓 게임 시작</button></form><button type="button" class="modal-btn secondary" onclick="openMasterRecovery()">🔑 관리자 비밀번호를 잊으셨나요?</button><p class="pin-help">관리자 비밀번호를 잊었다면 복구 메뉴에서 마스터 비밀번호로 재설정할 수 있습니다. 관리자 메뉴와 상세 매뉴얼은 게임 시작 후 별도 관리자 로그인 시 열립니다. 포인트·도감·퀘스트 기록은 이 잠금 때문에 삭제되지 않습니다.</p></section>`}
+function renderOldStartScreen(){return `<section class="start-screen" aria-label="게임 시작 잠금"><div class="start-art">⚡🎮</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.197')}</div><h1>모험 시작하기</h1><p>게임을 시작하려면 관리자 비밀번호를 입력하세요.<br>기억된 로그인이 없다면 시작할 때 관리자 비밀번호를 입력합니다.</p><form class="qform" onsubmit="beginGame(event)"><label for="startAdminCode">관리자 비밀번호</label><input id="startAdminCode" class="qentry" type="password" inputmode="numeric" autocomplete="off" maxlength="12" required placeholder="관리자 비밀번호"><button class="modal-btn" type="submit">🔓 게임 시작</button></form><button type="button" class="modal-btn secondary" onclick="openMasterRecovery()">🔑 관리자 비밀번호를 잊으셨나요?</button><p class="pin-help">관리자 비밀번호를 잊었다면 복구 메뉴에서 마스터 비밀번호로 재설정할 수 있습니다. 관리자 메뉴와 상세 매뉴얼은 게임 시작 후 별도 관리자 로그인 시 열립니다. 포인트·도감·퀘스트 기록은 이 잠금 때문에 삭제되지 않습니다.</p></section>`}
 // Daily rollover only resets today's completion presentation and abandons a stale, unfinished timer.
 // Registered quests, completion history, points, XP and Pokédex are never cleared here.
 function closePreviousDayTimer(){
@@ -9005,7 +9052,7 @@ function updateQuestTimer(){
  if(zone){zone.dataset.speed=mult>=2.3?'fast':mult>=1.5?'mid':'slow';zone.classList.toggle('is-paused',state.paused)}
 }
 setInterval(updateQuestTimer,250);
-// v1.7.195 — per-quest streak / comeback milestone rewards. No retrospective grants.
+// v1.7.197 — per-quest streak / comeback milestone rewards. No retrospective grants.
 function streakSpecialDue(q,key){return questType(q)==='weekly'?scheduledOnDate(q,key):questType(q)==='daily'?scheduledOnDate(q,key):false;}
 function streakSpecialSteps(q){
  const dates=[...new Set((data.completions||[]).filter(c=>c.id===q.id&&streakSpecialDue(q,c.day)).map(c=>c.day))].sort();
@@ -9048,20 +9095,56 @@ function streakSpecialQueue(q,c){
  return awards;
 }
 function streakSpecialPending(){return (data.streakRewards?.pending||[]).filter(r=>!data.streakRewards.claims.some(c=>c.id===r.id));}
+// v1.7.197 — Explain each milestone honestly: claimed, waiting, past/not retroactive, locked.
+function streak196ComebackProgress(q){
+ const runs=streakSpecialSteps(q).map(a=>a.filter(k=>k<=day())).filter(a=>a.length);
+ const valid=runs.reduce((n,run,i)=>n+(i>0&&runs.slice(0,i).some(prev=>prev.length>=3)&&run.length>=3?1:0),0);
+ const last=runs.at(-1)||[];
+ const foundation=runs.slice(0,-1).some(run=>run.length>=3);
+ const restartInProgress=foundation&&last.length>0&&last.length<3;
+ return {count:valid,phase:restartInProgress?last.length:0,foundation:foundation||runs.some(run=>run.length>=3)};
+}
+function streak196MilestoneRow(q,kind,tier,points,xp,current,highest,ledger,rules){
+ const related=arr=>(arr||[]).filter(r=>r.kind===kind&&r.questId===q.id&&r.tier===tier);
+ const claims=related(ledger.claims),pending=related(ledger.pending);
+ const claimed=claims.length>0,awaiting=pending.length>0;
+ const past=highest>=tier;
+ let state='locked',label=`🔒 ${Math.max(0,tier-current)}회 남음`;
+ if(claimed){state='claimed';label='✅ 수령 완료 · 다시 받을 수 없음';}
+ else if(awaiting){state='pending';label='🎁 수령 가능 · 위에서 받기';}
+ else if(past){state='past';label='📜 이전 달성 기록 · 소급 지급 없음';}
+ if(rules.repeat&&claimed)label='✅ 수령 완료 · 반복 보상 설정 ON';
+ const reward=claimed?claims.at(-1):awaiting?pending.at(-1):null;
+ const rewardP=reward?reward.points:Math.round(points*rules.multiplier);
+ return `<div class="streak196-milestone ${state}"><span class="streak196-milestone-title">${kind==='streak'?'🔥':'🌱'} ${tier}회 <small>+${format(rewardP)}P · ${format(reward?.xp??xp)}XP</small></span><span class="streak196-state">${label}</span></div>`;
+}
 function streak192ProgressHtml(){
  const rules=cleanStreakSpecial(data.rules?.streakSpecial);
  if(!rules.enabled)return '<p class="info-line">관리자 설정에서 특별 보상이 꺼져 있습니다.</p>';
- const runs=questConsecutiveDays();
+ const ledger=data.streakRewards||{claims:[],pending:[]};
+ const active=questConsecutiveDays();
  const quests=(data.quests||[]).filter(q=>['daily','weekly'].includes(questType(q))&&!rules.disabledQuestIds.includes(q.id));
- return quests.length?`<details class="streak192-progress"><summary>다음 특별 보상까지 · 퀘스트별 진행 현황</summary><div class="streak192-progress-grid">${quests.map(q=>{
- const days=runs.get(q.id)?.days||0;
- const next=STREAK_TIERS.streak.find(([t])=>t>days&&(rules.repeat||![...(data.streakRewards?.claims||[]),...(data.streakRewards?.pending||[])].some(r=>r.kind==='streak'&&r.questId===q.id&&r.tier===t)));
- return `<div class="streak192-progress-item"><b>${esc(q.title)}</b><small>🔥 연속 ${days}회 · ${next?`다음 ${next[0]}회까지 ${next[0]-days}회 (+${format(Math.round(next[1]*rules.multiplier))}P)`:'최고 마일스톤 달성'}</small></div>`;
- }).join('')}</div></details>`:'<p class="info-line">활성화된 반복 퀘스트가 없습니다.</p>';
+ if(!quests.length)return '<p class="info-line">특별 보상이 적용되는 반복 퀘스트가 없습니다.</p>';
+ return `<div class="streak196-overview"><h4>📋 퀘스트별 특별 보상 현황</h4><p>✅ 수령 완료 = 이미 받았으므로 다시 받을 수 없어요 · 🎁 수령 가능 · 🔒 앞으로 달성할 보상</p>${quests.map((q,i)=>{
+  const days=active.get(q.id)?.days||0;
+  const runs=streakSpecialSteps(q),highest=runs.reduce((max,run)=>Math.max(max,run.length),0);
+  const comeback=streak196ComebackProgress(q);
+  const qClaims=(ledger.claims||[]).filter(x=>x.questId===q.id);
+  const qPending=(ledger.pending||[]).filter(x=>x.questId===q.id&&!qClaims.some(c=>c.id===x.id));
+  const nextStreak=STREAK_TIERS.streak.find(([t])=>t>days&&!(qClaims.some(x=>x.kind==='streak'&&x.tier===t)&&!rules.repeat));
+  const nextComeback=STREAK_TIERS.comeback.find(([t])=>t>comeback.count&&!(qClaims.some(x=>x.kind==='comeback'&&x.tier===t)&&!rules.repeat));
+  const earnedStreak=new Set(qClaims.filter(x=>x.kind==='streak').map(x=>x.tier));
+  const earnedComeback=new Set(qClaims.filter(x=>x.kind==='comeback').map(x=>x.tier));
+  const parts=[earnedStreak.size?`🔥 ${[...earnedStreak].sort((a,b)=>a-b).join('·')}회 완료`:null,earnedComeback.size?`🌱 ${[...earnedComeback].sort((a,b)=>a-b).join('·')}회 완료`:null].filter(Boolean);
+  const comebackText=comeback.phase?`복귀 중 ${comeback.phase}/3회 수행`:comeback.foundation?'중단 후 3회 연속 재개하면 인정':'먼저 3회 연속 수행하면 재도전 기록 가능';
+  return `<details class="streak196-quest" ${i===0?'open':''}><summary><strong>${esc(q.title)}</strong><span class="streak196-summary-stats">🔥 연속 ${days}회 <span>·</span> 🌱 재도전 누적 ${comeback.count}회</span><small>${qPending.length?`🎁 받을 보상 ${qPending.length}개`:parts.length?`✅ 이미 받은 보상: ${esc(parts.join(' · '))}`:'특별 보상 기록을 쌓아 보세요'} · 자세히 보기</small></summary>
+   <div class="streak196-two"><section><h5>🔥 연속 수행</h5><p>${nextStreak?`다음 목표 ${nextStreak[0]}회 · ${Math.max(0,nextStreak[0]-days)}회 남음`:'현재 받을 수 있는 새로운 단계 없음'}</p><div class="streak196-track"><i style="width:${nextStreak?Math.max(0,Math.min(100,days/nextStreak[0]*100)):100}%"></i></div>${STREAK_TIERS.streak.map(([t,p,x])=>streak196MilestoneRow(q,'streak',t,p,x,days,highest,ledger,rules)).join('')}</section>
+   <section><h5>🌱 다시 시작한 기록</h5><p>유효 재도전 ${comeback.count}회 누적 · ${nextComeback?`다음 ${nextComeback[0]}회까지 ${nextComeback[0]-comeback.count}회`:'최고 단계 달성'}</p><div class="streak196-track comeback"><i style="width:${nextComeback?Math.max(0,Math.min(100,comeback.count/nextComeback[0]*100)):100}%"></i></div><p class="streak196-comeback-explain">${comebackText}</p>${STREAK_TIERS.comeback.map(([t,p,x])=>streak196MilestoneRow(q,'comeback',t,p,x,comeback.count,comeback.count,ledger,rules)).join('')}</section></div></details>`;
+ }).join('')}</div><p class="streak196-footnote">※ 과거 완료 기록도 진행 통계에는 표시하지만, 특별 보상이 도입되기 전에 달성한 기록에는 소급 지급하지 않습니다. 퀘스트별 각 단계는 기본적으로 최초 1회만 수령합니다.</p>`;
 }
 function streakSpecialRewardCenter(){
  const pending=streakSpecialPending();const recent=(data.streakRewards?.claims||[]).slice(-5).reverse();
- return `<div class="streak192-hub"><div class="streak192-heading"><div><strong>🔥 연속 · 🌱 재도전 특별 보상</strong><small>퀘스트별 독립 보상 · 완료 후 직접 수령</small></div><button type="button" class="tinybtn" onclick="streak192OpenHistory()">전체 이력</button></div>${pending.length?`<div class="streak192-list">${pending.slice(0,20).map(r=>`<div class="streak192-row"><span class="streak192-emblem">${r.kind==='streak'?'🔥':'🌱'}</span><div class="streak192-info"><b>${esc(r.title)}</b><small>${r.kind==='streak'?`${r.tier}회 연속 달성`:`유효 재도전 ${r.tier}회`} · +${format(r.points)}P / +${format(r.xp)}XP</small></div><button type="button" class="reward-claim-btn" onclick="streak192Claim('${r.id}')">받기</button></div>`).join('')}</div>${pending.length>20?`<p class="info-line">다음 수령 가능 보상 ${pending.length-20}개</p>`:''}</div>`:'<div class="reward-all-done">현재 미수령 특별 보상이 없습니다.</div>'}${streak192ProgressHtml()}${recent.length?`<p class="streak192-recent">최근 수령: ${recent.map(r=>`${esc(r.title)} ${r.kind==='streak'?'🔥':'🌱'}${r.tier}`).join(' · ')}</p>`:''}</div>`;
+ return `<div class="streak192-hub"><div class="streak192-heading"><div><strong>🔥 연속 · 🌱 재도전 특별 보상</strong><small>퀘스트마다 달성 · 보상은 직접 받기</small></div><button type="button" class="tinybtn" onclick="streak192OpenHistory()">전체 수령 이력</button></div>${pending.length?`<div class="streak192-list">${pending.slice(0,20).map(r=>`<div class="streak192-row"><span class="streak192-emblem">${r.kind==='streak'?'🔥':'🌱'}</span><div class="streak192-info"><b>${esc(r.title)}</b><small>${r.kind==='streak'?`${r.tier}회 연속 달성`:`유효 재도전 ${r.tier}회`} · +${format(r.points)}P / +${format(r.xp)}XP</small></div><button type="button" class="reward-claim-btn" onclick="streak192Claim('${r.id}')">🎁 받기</button></div>`).join('')}</div>${pending.length>20?`<p class="info-line">대기 중인 보상 ${pending.length-20}개 더 있음 · 차례대로 받으세요</p>`:''}`:'<div class="streak196-empty">🎉 현재 받을 보상은 없어요. 아래에서 이미 받은 것과 다음 목표를 확인하세요.</div>'}${streak192ProgressHtml()}${recent.length?`<p class="streak192-recent">✅ 최근 수령: ${recent.map(r=>`${esc(r.title)} ${r.kind==='streak'?'🔥':'🌱'}${r.tier}회`).join(' · ')}</p>`:''}</div>`;
 }
 function streak192Claim(id){
  if(!startUnlocked||!currentUserId||!settings.autoSave){appAlert('보상 수령은 자동 저장이 켜진 상태에서만 가능합니다.');return;}
@@ -9770,16 +9853,16 @@ function smartPreview(tierId){const rules=smartRules(),state=smartState();const 
 function smartWeight(id,rules,recents){let w=1;if(!data.owned?.[id])w*=rules.missingWeight;if(recents.has(id))w*=rules.recentWeight;if(smartEvolveSoon(id))w*=rules.nearEvolveWeight;return w}
 function setSmartFocus(value){if(!startUnlocked||!currentUserId)return;const key=value==='all'?'all':value;if(key!=='all'&&!smartAllowedRegions().some(r=>r.key===key)){appAlert('잠긴 지역은 선택할 수 없습니다.');render();return;}data.smartProgress=cleanSmartProgress({...smartState(),focusRegion:key});save();render()}
 function smartAvailableUnseen(tierId){return RARITIES.some(r=>smartPool(tierId,r).some(id=>!data.owned?.[id])&&probFor(TIERS.find(t=>t.id===tierId))[RARITIES.indexOf(r)]>0)}
-function smartClaimDuplicate(){
+function smartClaimDuplicate(destination='draw'){
  const conf=smartRules(),p=smartState();if(!startUnlocked||!currentUserId||data.pendingEncounter)return;
  if(!conf.shardsEnabled||p.shards<conf.fragmentCost){appAlert('중복 조각이 부족합니다.');return;}
  if(!smartAvailableUnseen('basic')){appAlert('일반 포켓볼에서 만날 수 있는 새로운 포켓몬이 없습니다. 조각은 보관됩니다.');return;}
- draw('basic','duplicate');
+ draw('basic','duplicate',destination);
 }
-function smartClaimRetry(){
+function smartClaimRetry(destination='draw'){
  const conf=smartRules(),p=smartState();if(!startUnlocked||!currentUserId||data.pendingEncounter)return;
  if(!conf.shardsEnabled||p.failedShards<conf.failureCost){appAlert('실패 조각이 부족합니다.');return;}
- draw('basic','retry');
+ draw('basic','retry',destination);
 }
 function saveSmartSettings(e){
  e.preventDefault();if(!adminUnlocked||screen!=='manual')return;
@@ -9791,7 +9874,7 @@ function saveSmartSettings(e){
  if(settings.autoSave&&!saveRegistry(true)){registry=backup;data=registry.users[currentUserId].data;appAlert('저장 실패로 설정을 되돌렸습니다.');render();return;}
  render();appAlert('스마트 뽑기 설정을 저장했습니다.');
 }
-function draw(tierId,rewardKind=''){
+function draw(tierId,rewardKind='',rewardReturn='draw'){
  ensureTrainingProfile(data);if(data.pendingEncounter){openPendingCapture();return}
  const t=TIERS.find(x=>x.id===tierId);if(!t)return;
  const conf=smartRules(),state=smartState(),freeReward=rewardKind==='duplicate'||rewardKind==='retry';
@@ -9829,7 +9912,7 @@ function draw(tierId,rewardKind=''){
  if(conf.shardsEnabled&&!caught){failedFragmentsEarned=1;state.failedShards=Math.min(100000000,state.failedShards+1);}
  if(conf.enabled)state.misses=caught&&!already?0:Math.min(100000,state.misses+1);
  data.draws.unshift({drawId,date:new Date().toLocaleString('ko-KR'),timestamp:new Date().toISOString(),id,rarity,tier:t.name,price:freeReward?0:t.price,new:caught&&!already,caught,catchPct,rarityRoll,poolIndex,catchRoll:catchRoll==null?0:catchRoll,wildLevel,battle:!!battle,focusRegion:smartSelectedRegion(tierId),pityUsed:pity&&caught&&!already,rewardKind,fragmentsEarned,failedFragmentsEarned,smartMissing:!already});
- data.pendingEncounter={drawId,id,rarity,tier:t.name,tierId:t.id,new:caught&&!already,caught,catchPct,wildLevel,battle};
+ data.pendingEncounter={drawId,id,rarity,tier:t.name,tierId:t.id,new:caught&&!already,caught,catchPct,wildLevel,battle,rewardReturn:rewardReturn==='home'?'home':'draw'};
  // Atomic persistence: refund points + pieces + ownership if anything fails to save.
  if(settings.autoSave&&!save()){data=rollback;registry.users[currentUserId].data=data;appAlert('뽑기 저장에 실패했습니다. 포인트·포켓몬·조각을 되돌렸습니다.');render();return;}
  openPendingCapture();
@@ -9838,7 +9921,7 @@ function draw(tierId,rewardKind=''){
 function clearCaptureTimers(){captureTimers.forEach(clearTimeout);captureTimers=[];captureToken++}
 function captureDelay(fn,ms,token){captureTimers.push(setTimeout(()=>{if(token===captureToken&&modal?.type==='capture')fn()},ms))}
 function captureTierId(e){if(e?.tierId&&TIERS.some(t=>t.id===e.tierId))return e.tierId;return TIERS.find(t=>t.name===e?.tier)?.id||'basic'}
-function openPendingCapture(){if(!data.pendingEncounter)return;clearCaptureTimers();modal={type:'capture',...data.pendingEncounter};capturePhase=data.pendingEncounter.battle?'battleReady':'encounter';render();startCaptureSequence()}
+function openPendingCapture(){if(!data.pendingEncounter)return;if((data.draws||[]).some(r=>r.drawId===data.pendingEncounter.drawId&&r.rewardKind==='duplicate')){if(openShardGiftRoulette())return;}clearCaptureTimers();modal={type:'capture',...data.pendingEncounter};capturePhase=data.pendingEncounter.battle?'battleReady':'encounter';render();startCaptureSequence()}
 function startCaptureSequence(){clearCaptureTimers();if(modal?.type!=='capture')return;if(modal.battle){capturePhase='battleReady';render();return}capturePhase='encounter';render();const token=captureToken;
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches){capturePhase=modal.caught?'success':'fail';render();return}
  const schedule={basic:[900,2050,4450],plus:[1100,2450,5500],premium:[1400,3200,6900]}[captureTierId(modal)];
@@ -9867,15 +9950,20 @@ function confirmCapture(destination='draw'){
  if(modal?.type!=='capture'||(capturePhase!=='success'&&capturePhase!=='fail'))return;
  // The capture was committed before animation. Only dismiss the saved outcome here.
  // Open the exact Pokémon's encyclopedia, not the generic Pokédex grid.
- const capturedId=Number(modal.id),caught=modal.caught===true;
+ const capturedId=Number(modal.id),caught=modal.caught===true,returnTo=modal.rewardReturn==='home'?'home':'draw';
  clearCaptureTimers();
+ const previous=deepCopy(data);
  data.pendingEncounter=null;
- save();
+ if(settings.autoSave&&!save()){
+  data=previous;registry.users[currentUserId].data=data;
+  appAlert('결과 확인을 저장하지 못했습니다. 완료된 뽑기 기록은 유지되며 다음 접속에서 다시 결과를 확인할 수 있습니다.');render();return;
+ }
  modal=null;
  if(destination==='dex'&&caught){
   setScreen('dex');
   openDexDetail(capturedId,currentUserId,null,'basic');
- }else setScreen(destination==='dex'?'dex':'draw');
+ }else if(destination==='draw'&&returnTo==='home'){setScreen('home');requestAnimationFrame(()=>document.getElementById('rewardCenter')?.scrollIntoView({block:'start',behavior:'smooth'}));}
+ else setScreen(destination==='dex'?'dex':'draw');
 }
 // 전체 초기화는 관리자 화면에서만 접근할 수 있습니다. 실행 직전에 현재 관리자 비밀번호 + 확인 문구를 다시 검증합니다.
 function openAdminReset(){
@@ -13340,7 +13428,7 @@ ${POKE_REGIONS.slice(1).map(r=>{const conf=regionRule(data,r),prev=POKE_REGIONS.
 
 function oldRender(){if(!startUnlocked){document.getElementById('app').classList.add('locked');document.getElementById('nav').innerHTML='';document.getElementById('popup').innerHTML=modal?.type==='masterRecovery'?renderModal():'';document.getElementById('view').innerHTML=renderStartScreen();positionPersistentClock();updateNavigationVisibility();updateFeverVisual();cancelRewardAnimation();return}document.getElementById('app').classList.remove('locked');document.getElementById('nav').innerHTML=[['home','오늘'],['draw','뽑기'],['dex','도감'],['training','훈련'],['calendar','달력'],['stats','기록']].map(([id,txt])=>`<button type="button" class="tab ${screen===id?'active':''}" onclick="setScreen('${id}')" ${screen===id?'aria-current="page"':''}><span class="symbol" aria-hidden="true">${navIcon(id)}</span><span class="tab-label">${txt}</span></button>`).join('');document.getElementById('view').innerHTML=screen==='trainers'?renderTrainers():screen==='home'?renderHome():screen==='draw'?renderDraw():screen==='dex'?renderDex():screen==='training'?renderTraining():screen==='calendar'?renderCalendar():screen==='settings'?renderSettings():screen==='manual'?renderManual():renderStats();
  updateAppHeaderClock();document.getElementById('popup').innerHTML=renderModal()}
-function pageHeader(title,sub,extraClass=''){return `<header class="app-page-header ${extraClass}"><div class="page-header-copy"><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.195')}</div><div class="brand">${title}</div></div><div class="header-actions"><button class="top-home" onclick="setScreen('trainers')" title="사용자 성장" aria-label="트레이너 비교">👥</button><button type="button" class="top-home account-switch" onclick="logoutUser()" title="계정 전환·로그아웃" aria-label="계정 전환·로그아웃">🔄</button><button type="button" class="top-home header-home-icon" onclick="setScreen('home')" title="오늘 탭으로" aria-label="홈으로">${navIcon('home')}</button><button class="top-home header-bell" type="button" onclick="openPersonalReminders()" title="개인 알림" aria-label="개인 알림 관리">🔔</button><button class="settings-link" onclick="setScreen('settings')" title="설정" aria-label="설정">⚙️</button><button class="admin-link" aria-pressed="${adminUnlocked}" onclick="openAdmin()" title="관리자 전용 매뉴얼" aria-label="관리자">🔒</button></div></header><section class="fever-fold" id="feverFold" aria-label="피버타임 보너스" hidden><button class="fever-fold-toggle" id="feverFoldToggle" type="button" onclick="toggleFeverFold()" aria-expanded="false" aria-controls="feverFoldDetails"><span class="fever-fold-label" id="feverFoldLabel">✨ FEVER TIME 진행 중!</span><span class="fever-fold-brief" id="feverFoldBrief"></span><span class="fever-fold-arrow" aria-hidden="true">⌄</span></button><div class="fever-fold-details" id="feverFoldDetails" hidden><div><strong id="feverFoldPointBonus">🪙 포인트 +10%</strong><strong id="feverFoldXpBonus">🌟 경험치 +10%</strong></div><p id="feverFoldSchedule"></p><p id="feverFoldRemaining"></p></div></section>`}
+function pageHeader(title,sub,extraClass=''){return `<header class="app-page-header ${extraClass}"><div class="page-header-copy"><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.197')}</div><div class="brand">${title}</div></div><div class="header-actions"><button class="top-home" onclick="setScreen('trainers')" title="사용자 성장" aria-label="트레이너 비교">👥</button><button type="button" class="top-home account-switch" onclick="logoutUser()" title="계정 전환·로그아웃" aria-label="계정 전환·로그아웃">🔄</button><button type="button" class="top-home header-home-icon" onclick="setScreen('home')" title="오늘 탭으로" aria-label="홈으로">${navIcon('home')}</button><button class="top-home header-bell" type="button" onclick="openPersonalReminders()" title="개인 알림" aria-label="개인 알림 관리">🔔</button><button class="settings-link" onclick="setScreen('settings')" title="설정" aria-label="설정">⚙️</button><button class="admin-link" aria-pressed="${adminUnlocked}" onclick="openAdmin()" title="관리자 전용 매뉴얼" aria-label="관리자">🔒</button></div></header><section class="fever-fold" id="feverFold" aria-label="피버타임 보너스" hidden><button class="fever-fold-toggle" id="feverFoldToggle" type="button" onclick="toggleFeverFold()" aria-expanded="false" aria-controls="feverFoldDetails"><span class="fever-fold-label" id="feverFoldLabel">✨ FEVER TIME 진행 중!</span><span class="fever-fold-brief" id="feverFoldBrief"></span><span class="fever-fold-arrow" aria-hidden="true">⌄</span></button><div class="fever-fold-details" id="feverFoldDetails" hidden><div><strong id="feverFoldPointBonus">🪙 포인트 +10%</strong><strong id="feverFoldXpBonus">🌟 경험치 +10%</strong></div><p id="feverFoldSchedule"></p><p id="feverFoldRemaining"></p></div></section>`}
 function jumpToQuestSection(){
  if(screen!=='home')return;
  const section=document.getElementById('homeQuestSection');
@@ -14069,12 +14157,14 @@ ${dailyGiftAtTop?renderDailyVisitHub():''}
  <p class="home-manage-note">퀘스트 수정은 위 각 카드의 '수정' 버튼을 이용하세요. 등록·수정·삭제에는 관리자 인증이 필요합니다.</p></div></details>
 </section>
 ${!dailyGiftAtTop?renderDailyVisitHub():''}
-<section class="section rewards-hub" id="rewardCenter"><div class="section-title"><h2>🎁 보상 받기</h2><span class="hint">직접 눌러서 수령해요</span></div>
-<p class="reward-explain">첫 시작 선물과 매일 행운 상자는 수령 전 퀘스트 위에, 수령 후에는 퀘스트 아래에 표시됩니다.</p>
-<div class="reward-level-title">🌟 레벨 보상 · Lv.N 달성 시 N × 50P</div><p class="reward-explain">레벨 2부터 1레벨 오를 때마다 보상이 열립니다. 미수령 보상은 사라지지 않으며 버튼으로 받을 수 있어요. 레벨업만으로는 포인트가 자동 지급되지 않습니다.</p>
+<section class="section rewards-hub smart197-reward-hub" id="rewardCenter"><div class="section-title"><h2>🎁 보상 받기</h2><span class="hint">받을 수 있는 선물 한눈에</span></div>
+<div class="smart197-reward-intro">🎮 뽑기 조각 · ⭐ 레벨 · 🔥 연속/🌱 재도전을 이곳에서 관리해요. 이미 받은 보상은 다시 지급되지 않아요.</div>
+<details class="smart197-hub-group" ${smartRules().shardsEnabled&&(smartState().shards>=smartRules().fragmentCost||smartState().failedShards>=smartRules().failureCost)?'open':''}><summary><span>🧩 뽑기 조각 보상</span><small>중복 ${format(smartState().shards)}개 · 실패 ${format(smartState().failedShards)}개</small></summary>${smart197ShardHub()}</details>
+<details class="smart197-hub-group" ${unclaimedLevels().length?'open':''}><summary><span>⭐ 레벨 달성 보상</span><small>${unclaimedLevels().length?`받을 선물 ${unclaimedLevels().length}개`:'✅ 모두 받음'}</small></summary><div class="smart197-hub-content"><div class="reward-level-title">🌟 레벨 보상 · Lv.N 달성 시 N × 50P</div><p class="reward-explain">레벨 2부터 1레벨 오를 때마다 보상이 열립니다. 미수령 보상은 사라지지 않으며 버튼으로 받을 수 있어요. 레벨업만으로는 포인트가 자동 지급되지 않습니다.</p>
 ${unclaimedLevels().length?`<div class="reward-level-list">${unclaimedLevels().slice(-24).reverse().map(level=>`<div class="reward-level-row"><div><b>Lv.${level} 달성 선물</b><small>+${format(level*50)}P</small></div><button class="reward-claim-btn" onclick="claimLevelReward(${level})">보상 받기</button></div>`).join('')}</div>${unclaimedLevels().length>24?`<div class="info-line">미수령 ${unclaimedLevels().length}개 · 최근 24개를 먼저 표시합니다. 이 보상을 수령하면 이전 레벨 보상도 나타납니다.</div>`:''}`:'<div class="reward-all-done">✅ 현재 레벨까지 모든 보상을 수령했습니다!</div>'}
-${streakSpecialRewardCenter()}
 ${data.rewardClaims?.length?`<div class="reward-history">최근 수령: ${[...data.rewardClaims].sort((a,b)=>b.level-a.level).slice(0,4).map(c=>`Lv.${c.level} +${format(c.points)}P`).join(' · ')}</div>`:''}
+</div></details>
+<details class="smart197-hub-group" ${streakSpecialPending().length?'open':''}><summary><span>🔥 연속 · 🌱 재도전 보상</span><small>${streakSpecialPending().length?`받을 선물 ${streakSpecialPending().length}개`:'진행 현황 · 수령 완료 보기'}</small></summary>${streakSpecialRewardCenter()}</details>
 </section>
 <p class="notice">비공식 개인 팬메이드 데모 · 포켓몬은 각 권리자의 자산입니다.<br>이미지는 인터넷 연결 시 PokéAPI 커뮤니티 리소스에서 표시됩니다.</p>
 <section class="section home-backup-section"><div class="section-title"><h2>💾 데이터 저장 / 불러오기</h2></div><p class="info-line">퀘스트와 보상을 확인한 뒤 이 화면의 가장 아래에서 전체 JSON 백업 및 여러 파일 병합을 할 수 있습니다.</p>${backupButtons()}${storageStatus()}</section>`
@@ -14084,6 +14174,29 @@ function toggleHomeQuestTools(summary){
  document.getElementById('homeQuestSection')?.classList.toggle('tools-on',homeQuestToolsOpen);
 }
 
+function smart197Choose(kind){
+ if(!startUnlocked||!currentUserId||!['duplicate','retry'].includes(kind))return;
+ if(data.pendingEncounter){openPendingCapture();return;}
+ const c=smartRules(),v=smartState(),enough=c.shardsEnabled&&(kind==='duplicate'?v.shards>=c.fragmentCost:v.failedShards>=c.failureCost);
+ if(!enough){appAlert('아직 조각이 부족합니다.');return;}
+ modal={type:'smart197Choose',kind};render();
+}
+function smart197Receive(kind,destination='draw'){
+ if(!['duplicate','retry'].includes(kind))return;
+ modal=null;
+ if(kind==='duplicate')smartClaimDuplicate(destination);
+ else smartClaimRetry(destination);
+}
+function smart197ChoiceHtml(){
+ const kind=modal.kind,dup=kind==='duplicate';
+ return `<div class="overlay" onclick="modal=null;render()"><div class="modal smart197-choice" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><div class="smart197-choice-icon">${dup?'🧩':'💜'}</div><h2>${dup?'새 포켓몬 선물':'무료 재도전'}</h2><p class="modal-sub">${dup?'중복 조각을 사용해 기존 선물 룰렛으로 새 포켓몬을 받아요.':'실패 조각을 사용해 일반 포켓볼을 무료로 한 번 뽑아요. 포획 성공이 보장되지는 않아요.'}</p><button class="modal-btn" onclick="smart197Receive('${kind}','draw')">${dup?'🎰 바로 룰렛 돌리기':'🎮 바로 무료 뽑기'}</button><button class="modal-btn secondary" onclick="modal=null;jumpToLevelRewards()">🎁 보상 받기로 이동</button><button class="modal-btn secondary" onclick="modal=null;render()">나중에 받기</button></div></div>`;
+}
+function smart197ShardHub(){
+ const c=smartRules(),v=smartState(),canNew=smartAvailableUnseen('basic');
+ const items=[{kind:'duplicate',emoji:'🧩',title:'중복 포켓몬 보상',n:v.shards,cost:c.fragmentCost,action:'🎰 새 포켓몬 룰렛',help:'같은 포켓몬을 잡으면 조각이 모여요.',ok:canNew},{kind:'retry',emoji:'💜',title:'포획 실패 보상',n:v.failedShards,cost:c.failureCost,action:'🎮 무료 일반 뽑기',help:'포획에 실패하면 조각 1개를 받아요.',ok:true}];
+ const history=(data.draws||[]).filter(d=>['duplicate','retry'].includes(d.rewardKind)).slice(0,12);
+ return `<div class="smart197-shards">${items.map(r=>{const ready=c.shardsEnabled&&r.n>=r.cost&&r.ok;return `<div class="smart197-shard-row"><span class="smart197-shard-icon">${r.emoji}</span><div class="smart197-shard-content"><strong>${r.title} <em>${format(r.n)} / ${r.cost}</em></strong><span class="smart197-meter"><i style="width:${Math.min(100,r.n/Math.max(1,r.cost)*100)}%"></i></span><small>${r.help}${r.kind==='duplicate'&&!r.ok?' 현재 미보유 후보가 없어 조각을 보관합니다.':''}</small></div><button class="reward-claim-btn" onclick="smart197Receive('${r.kind}','home')" ${ready?'':'disabled'}>${r.action}</button></div>`}).join('')}<small class="smart197-shard-note">결과는 먼저 저장됩니다. 중복 조각은 기존 레벨 선물과 같은 STOP 룰렛으로 공개돼요.</small>${history.length?`<details class="smart197-claim-history"><summary>📜 최근 조각 보상 수령 이력 (${history.length}건)</summary>${history.map(d=>`<p>${d.rewardKind==='duplicate'?'🧩 새 포켓몬 룰렛':'💜 무료 일반 뽑기'} · ${esc(name(d.id))} · ${d.caught?'포획 성공':'포획 실패'} <small>${esc(String(d.timestamp||d.date||'').slice(0,16))}</small></p>`).join('')}</details>`:''}</div>`;
+}
 function smart195Meter(n,total,emoji){
  const filled=Math.min(total,Math.max(0,n));return `<div class="smart195-meter" role="progressbar" aria-valuenow="${filled}" aria-valuemin="0" aria-valuemax="${total}" aria-label="${emoji} 조각 진행률">${Array.from({length:total},(_,i)=>`<span class="${i<filled?'filled':''}">${i<filled?emoji:'◇'}</span>`).join('')}</div>`;
 }
@@ -14102,7 +14215,7 @@ function renderDraw(){
   const v=smartPreview(t.id),style=t.id==='basic'?'basic':t.id==='plus'?'plus':'premium';
   return `<section class="tier smart195-tier ${style} ${style==='premium'?'gold':''}"><div class="smart195-tier-top"><div><strong>${esc(t.name)}</strong><small>${t.id==='basic'?'🔴 전국에서 랜덤으로!':t.id==='plus'?'🔵 원하는 지방을 탐험해요!':'🟣 좋은 등급을 만날 기회 UP!'}</small></div><b>${format(t.price)}P</b></div><div class="smart195-ball-art ${style}" aria-hidden="true"><span class="smart195-ball-circle"><i></i></span></div>${t.id!=='basic'?smart195Regions(t.id):`<p class="smart195-fixed">🌏 전국 랜덤 · 지역 선택 불가</p>`}<button class="tier-btn smart195-draw-btn" onclick="draw('${t.id}')" ${data.points<t.price?'disabled':''}>🎮 뽑기! · ${t.price}P</button><details class="smart195-tier-details"><summary>이 포켓볼의 확률 보기</summary><div>${probFor(t).map((p,i)=>`${RN[i]} ${p}%`).join(' · ')}</div><small>현재 지역에서 만나지 못하는 등급은 나머지 등급으로 확률을 나눠요.</small></details></section>`;
  }).join('')}</div>`;
- const pieces=`<section class="smart195-pieces"><div class="smart195-piece-title"><strong>🧩 포켓몬 조각 모으기</strong><small>같은 포켓몬을 잡아도 조각이 쌓여요!</small></div><div class="smart195-piece-row"><div><strong>🧩 중복 조각 <em>${format(state.shards)} / ${conf.fragmentCost}</em></strong>${smart195Meter(state.shards,Math.min(30,conf.fragmentCost),'🧩')}<small>${conf.fragmentCost}개 모으면 새 포켓몬 확정 선물!</small></div><button type="button" onclick="smartClaimDuplicate()" ${canGift?'':'disabled'}>🎁 새 포켓몬 선물</button></div><div class="smart195-piece-row"><div><strong>💜 실패 조각 <em>${format(state.failedShards)} / ${conf.failureCost}</em></strong>${smart195Meter(state.failedShards,Math.min(30,conf.failureCost),'💜')}<small>포획에 실패하면 +1조각 · ${conf.failureCost}개로 무료 일반 뽑기!</small></div><button type="button" onclick="smartClaimRetry()" ${canRetry?'':'disabled'}>🔄 무료 재도전</button></div>${!hasNew&&state.shards>=conf.fragmentCost?'<small>현재 일반 포켓볼로 만날 새 포켓몬이 없어 중복 조각을 보관합니다.</small>':''}<small>선물과 무료 재도전은 조각 수령 후 포획 화면에서 결과를 확인해요.</small></section>`;
+ const pieces=`<section class="smart197-draw-rewards"><div class="smart197-draw-head"><strong>🎁 조각 보상</strong><small>조각을 모아 선물을 받아요!</small></div><div class="smart197-draw-grid"><div><b>🧩 중복 ${format(state.shards)}/${conf.fragmentCost}</b>${smart195Meter(state.shards,Math.min(10,conf.fragmentCost),'🧩')}<button type="button" onclick="smart197Choose('duplicate')" ${canGift?'':'disabled'}>${canGift?'🎁 보상 받기':'조각 모으는 중'}</button></div><div><b>💜 실패 ${format(state.failedShards)}/${conf.failureCost}</b>${smart195Meter(state.failedShards,Math.min(10,conf.failureCost),'💜')}<button type="button" onclick="smart197Choose('retry')" ${canRetry?'':'disabled'}>${canRetry?'🎁 보상 받기':'조각 모으는 중'}</button></div></div><button class="smart197-hub-link" type="button" onclick="jumpToLevelRewards()">🎁 보상함 전체 보기</button></section>`;
  return `${pageHeader('포켓몬 <em>뽑기</em>','내가 원하는 곳에서 새로운 친구를 만나봐요!')}${sharedProgressSummary('draw')}<div class="info-line draw-extra-metrics">🎯 포획 <b>${data.draws.filter(x=>x.caught!==false).length}회</b> · 실패 <b>${data.draws.filter(x=>x.caught===false).length}회</b> · 도감 <b>${owned}/${availablePokemonIds(data).length}</b></div>${summary}${pity}${balls}${pieces}<details class="smart195-rules"><summary>📖 뽑기 규칙 자세히 보기</summary><p>일반 포켓볼은 전국 랜덤입니다. 고급·프리미엄 포켓볼은 열린 지방을 무료로 선택할 수 있어요.</p><p>미보유 가중치 ×${conf.missingWeight}, 최근 ${conf.recentCount}회 등장 가중치 ×${conf.recentWeight}, 진화 직전 ×${conf.nearEvolveWeight}. 등급별 확률은 기존 관리자 설정을 따릅니다.</p><p>새 포켓몬을 얻지 못한 유료·무료 뽑기가 ${conf.pityAt}회 연속 쌓이면, 다음 적격 뽑기에 새 포켓몬이 확정됩니다. 미보유 포켓몬을 더 이상 만날 수 없으면 보장 기회는 유지됩니다.</p><p>중복 포획은 조각 ${conf.fragmentsByRarity.join('/')}개(일반/레어/에픽/전설), 포획 실패는 실패 조각 1개. 두 종류의 조각은 별도로 보관하고 기존 보유 개체나 진화 재료는 소모하지 않습니다.</p><p>중복 조각 ${conf.fragmentCost}개 = 일반 포켓볼 기준 새 포켓몬 확정 선물. 실패 조각 ${conf.failureCost}개 = 무료 일반 포켓볼 1회(포획 보장은 없지만 기존 누적 신규 보장은 적용 가능).</p></details>`;
 }
 function setDexView(mode){if(!['cards','large','list'].includes(mode))return;data.dexView=mode;save();render()}
@@ -14658,6 +14771,22 @@ function renderStats(){
 
 // v1.7.61: immediately reveal the caught Pokémon's identity and short fact.
 // Pure display only; never changes capture rolls, ownership, rewards or history.
+// v1.7.197 — Read-only grant confirmation at the actual capture outcome.
+function capture196RewardReceipt(e){
+ if(!e||!['success','fail'].includes(capturePhase))return '';
+ const r=(data.draws||[]).find(x=>x.drawId===e.drawId);
+ if(!r)return '';
+ const conf=smartRules(),state=smartState();
+ const messages=[];
+ if(Number(r.fragmentsEarned)>0)messages.push(`🧩 같은 포켓몬 보너스 +${r.fragmentsEarned}개 · 현재 ${format(state.shards)}/${conf.fragmentCost}개`);
+ if(Number(r.failedFragmentsEarned)>0)messages.push(`💜 포획 실패 보너스 +${r.failedFragmentsEarned}개 · 현재 ${format(state.failedShards)}/${conf.failureCost}개`);
+ if(e.caught&&!r.new&&!Number(r.fragmentsEarned))messages.push('🔁 이미 만난 포켓몬이에요.');
+ if(r.new)messages.push('✨ 새 포켓몬 발견! 신규 보장 연속 실패 기록 초기화');
+ if(r.rewardKind==='duplicate')messages.push('🎁 중복 조각으로 받은 신규 포켓몬 선물 · 포인트 차감 없음');
+ if(r.rewardKind==='retry')messages.push('🔄 실패 조각으로 받은 무료 일반 뽑기 · 포인트 차감 없음');
+ if(!r.new&&smartRules().enabled)messages.push(`🎁 새 포켓몬 보장 진행 ${Math.min(state.misses,conf.pityAt)}/${conf.pityAt}회`);
+ return messages.length?`<div class="capture196-receipt" role="status" aria-live="polite"><strong>🎉 이번 뽑기 보상</strong>${messages.map(m=>`<p>${m}</p>`).join('')}<small>조각은 자동으로 적립됐어요. 10개(또는 관리자 설정 수치)를 모으면 뽑기 탭의 선물·재도전 버튼으로 교환할 수 있어요.</small></div>`:'';
+}
 function capturePokemonInfoMarkup(e){
  if(!e?.caught||capturePhase!=='success')return '';
  const id=Number(e.id),region=regionForPokemon(id),tip=DEX_TRIVIA_KO[id-1]||'이 포켓몬의 이야기는 도감에서 더 자세히 확인할 수 있어요.';
@@ -14734,11 +14863,11 @@ function renderWildBattlePanel(e){
 }
 function renderCaptureModal(){
  const e=modal,phase=capturePhase,final=phase==='success'||phase==='fail';
- if(e.battle){return `<div class="overlay capture-overlay"><div class="capture-modal wild-battle-modal" role="dialog" aria-modal="true">${renderWildBattlePanel(e)}${final?`${capturePokemonInfoMarkup(e)}<div class="capture-result-actions"><button type="button" class="capture-action-dex" onclick="confirmCapture('dex')">${e.caught?'📖 이 포켓몬 상세 정보':'📖 도감 보기'}</button><button type="button" class="capture-action-continue" onclick="confirmCapture('draw')">🎲 계속하기</button></div>`:phase!=='battleReady'?'<button class="modal-btn secondary" onclick="skipCapture()">⏭ 연출 건너뛰기</button>':''}</div></div>`}
+ if(e.battle){return `<div class="overlay capture-overlay"><div class="capture-modal wild-battle-modal" role="dialog" aria-modal="true">${renderWildBattlePanel(e)}${final?`${capturePokemonInfoMarkup(e)}${capture196RewardReceipt(e)}<div class="capture-result-actions"><button type="button" class="capture-action-dex" onclick="confirmCapture('dex')">${e.caught?'📖 이 포켓몬 상세 정보':'📖 도감 보기'}</button><button type="button" class="capture-action-continue" onclick="confirmCapture('draw')">🎲 계속하기</button></div>`:phase!=='battleReady'?'<button class="modal-btn secondary" onclick="skipCapture()">⏭ 연출 건너뛰기</button>':''}</div></div>`}
  const tierId=captureTierId(e);
  const theme={basic:{symbol:'🍃',label:'일반 뽑기',action:'기본 몬스터볼',motes:'✦',intro:'초원의 포켓몬과 만나요'},plus:{symbol:'⚡',label:'고급 뽑기',action:'블루 에너지볼',motes:'⚡',intro:'푸른 전기가 반짝여요'},premium:{symbol:'👑',label:'프리미엄 뽑기',action:'황금 오라볼',motes:'✧',intro:'황금 별빛이 펼쳐져요'}}[tierId];
  const stageText=phase==='encounter'?theme.intro:phase==='flight'?`${theme.action}, 날아가라!`:phase==='shake'?(tierId==='premium'?'황금빛 포획 에너지가 집중돼요!':tierId==='plus'?'번개 에너지를 모으는 중!':'하나… 둘… 셋…!'):e.caught?'포획 성공! 도감에 기록했어요!':'앗! 포켓몬이 몬스터볼을 빠져나왔다!';
- return `<div class="overlay capture-overlay"><div class="capture-modal mode-${tierId} ${phase==='success'&&e.caught?'success-info':''}" role="dialog" aria-modal="true" aria-label="${esc(theme.label)} 포켓몬 포획 연출"><div class="capture-head"><strong>${theme.symbol} ${esc(theme.label)} · ${esc(theme.action)}</strong>${!final?`<button onclick="skipCapture()">연출 건너뛰기 »</button>`:'<span class="chip">결과 확정</span>'}</div><div class="capture-tier-sign"><span class="tier-glyph">${theme.symbol}</span>${esc(theme.label)} 스페셜 이펙트</div><div class="capture-arena tier-${tierId} phase-${phase}" aria-live="polite"><div class="capture-starfield"></div><div class="capture-rings"></div><div class="capture-energy"></div><div class="capture-motes" aria-hidden="true"><span>${theme.motes}</span><span>✦</span><span>${theme.motes}</span><span>✧</span><span>★</span><span>${theme.motes}</span></div><div class="capture-vfx-label">${theme.symbol} ${esc(theme.action)}</div><div class="capture-ground"></div><div class="capture-mon">${art(e.id)}</div><div class="capture-beam"></div><div class="capture-ball"></div><div class="capture-impact"></div><div class="capture-burst"></div><div class="capture-sparks"><i>✦</i><i>✧</i><i>★</i><i>✦</i><i>★</i></div></div><div class="capture-status ${final?(e.caught?'highlight':'outcome-bad'):''}">${phase==='success'?'🎉 ':phase==='fail'?'💥 ':''}${esc(stageText)}</div><p class="capture-tiny">No.${String(e.id).padStart(3,'0')} · ${esc(name(e.id))} · Lv.${Math.max(1,Number(e.wildLevel)||1)} · <span class="rarity ${e.rarity}">${RN[RARITIES.indexOf(e.rarity)]}</span><br>포획 성공률 ${e.catchPct}% / 실패율 ${100-e.catchPct}%</p><p class="capture-theme-note">뽑기별 이펙트만 다릅니다 · 추첨 확률과 실제 결과는 연출과 무관합니다.</p>${capturePokemonInfoMarkup(e)}${final?`<div class="capture-result-actions"><button type="button" class="capture-action-dex" onclick="confirmCapture('dex')">${e.caught?'📖 이 포켓몬 상세 정보':'📖 도감 보기'}</button><button type="button" class="capture-action-continue" onclick="confirmCapture('draw')">${e.caught?'🎲 계속 뽑기':'🎲 다시 도전'}</button></div>`:`<button class="modal-btn secondary" onclick="skipCapture()">바로 결과 확인</button>`}</div></div>`;
+ return `<div class="overlay capture-overlay"><div class="capture-modal mode-${tierId} ${phase==='success'&&e.caught?'success-info':''}" role="dialog" aria-modal="true" aria-label="${esc(theme.label)} 포켓몬 포획 연출"><div class="capture-head"><strong>${theme.symbol} ${esc(theme.label)} · ${esc(theme.action)}</strong>${!final?`<button onclick="skipCapture()">연출 건너뛰기 »</button>`:'<span class="chip">결과 확정</span>'}</div><div class="capture-tier-sign"><span class="tier-glyph">${theme.symbol}</span>${esc(theme.label)} 스페셜 이펙트</div><div class="capture-arena tier-${tierId} phase-${phase}" aria-live="polite"><div class="capture-starfield"></div><div class="capture-rings"></div><div class="capture-energy"></div><div class="capture-motes" aria-hidden="true"><span>${theme.motes}</span><span>✦</span><span>${theme.motes}</span><span>✧</span><span>★</span><span>${theme.motes}</span></div><div class="capture-vfx-label">${theme.symbol} ${esc(theme.action)}</div><div class="capture-ground"></div><div class="capture-mon">${art(e.id)}</div><div class="capture-beam"></div><div class="capture-ball"></div><div class="capture-impact"></div><div class="capture-burst"></div><div class="capture-sparks"><i>✦</i><i>✧</i><i>★</i><i>✦</i><i>★</i></div></div><div class="capture-status ${final?(e.caught?'highlight':'outcome-bad'):''}">${phase==='success'?'🎉 ':phase==='fail'?'💥 ':''}${esc(stageText)}</div><p class="capture-tiny">No.${String(e.id).padStart(3,'0')} · ${esc(name(e.id))} · Lv.${Math.max(1,Number(e.wildLevel)||1)} · <span class="rarity ${e.rarity}">${RN[RARITIES.indexOf(e.rarity)]}</span><br>포획 성공률 ${e.catchPct}% / 실패율 ${100-e.catchPct}%</p><p class="capture-theme-note">뽑기별 이펙트만 다릅니다 · 추첨 확률과 실제 결과는 연출과 무관합니다.</p>${capturePokemonInfoMarkup(e)}${capture196RewardReceipt(e)}${final?`<div class="capture-result-actions"><button type="button" class="capture-action-dex" onclick="confirmCapture('dex')">${e.caught?'📖 이 포켓몬 상세 정보':'📖 도감 보기'}</button><button type="button" class="capture-action-continue" onclick="confirmCapture('draw')">${e.caught?'🎲 계속 뽑기':'🎲 다시 도전'}</button></div>`:`<button class="modal-btn secondary" onclick="skipCapture()">바로 결과 확인</button>`}</div></div>`;
 }
 
 
@@ -14779,6 +14908,7 @@ function renderModal(){if(!modal)return '';
  if(modal.type==='region193Celebrate')return renderRegionCelebration();
  if(modal.type==='streak192History')return streak192HistoryHtml();
  if(modal.type==='streak192Claim')return streak192ClaimHtml();
+ if(modal.type==='smart197Choose')return smart197ChoiceHtml();
  if(modal.type==='dailyRecap')return renderDailyRecapModal();
  if(['lifeSettings','lifeEditor','lifeMore','lifeLogEditor'].includes(modal.type))return renderLifeEventModal();
  if(modal.type==='weather')return renderWeatherModal();
@@ -14866,12 +14996,12 @@ if(modal.type==='levelUpNotice'){
  <button type="button" class="modal-btn secondary" onclick="closeLevelUpNotice(false)">나중에 받기</button>
  </div></div>`;
 }
-if(modal.type==='levelGiftRoulette'){
- const gift=data.levelGifts.find(g=>g.level===modal.level&&g.revealed===false);
+if(modal.type==='levelGiftRoulette'||modal.type==='shardGiftRoulette'){
+ const gift=wheelGiftForCurrentModal();
  if(!gift)return '';
- return `<div class="overlay"><div class="modal gift-roulette-modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="5레벨 포켓몬 선물 룰렛">
-  <h2>🎰 Lv.${gift.level} 포켓몬 선물</h2>
-  <p class="modal-sub">${availablePokemonIds(data).length}마리가 회전해요. STOP을 누르면 서서히 멈춥니다!</p>
+ return `<div class="overlay"><div class="modal gift-roulette-modal" onclick="event.stopPropagation()" role="dialog" aria-modal="true" aria-label="포켓몬 선물 룰렛">
+  <h2>${modal.type==='shardGiftRoulette'?'🎰 중복 조각 · 새 포켓몬 선물':`🎰 Lv.${gift.level} 포켓몬 선물`}</h2>
+  <p class="modal-sub">${availablePokemonIds(data).length}마리가 회전해요. STOP을 누르면 서서히 멈춥니다!${modal.type==='shardGiftRoulette'?'<br>조각 사용과 당첨 결과는 이미 안전하게 저장했어요.':''}</p>
   <div class="gift-wheel" aria-live="off">
    <div class="gift-wheel-slot" id="giftWheelLeft">◓</div>
    <div class="gift-wheel-slot center" id="giftWheelCenter">◓</div>
@@ -15048,7 +15178,7 @@ async function logoutUser(){if(!(await appConfirm('현재 계정에서 로그아
 function renderStartScreen(){
  if(!startUnlocked)return renderOldStartScreen();
  const choices=Object.values(registry.users).filter(u=>u.enabled).sort((a,b)=>a.id.localeCompare(b.id));
- return `<section class="start-screen" aria-label="계정 로그인"><div class="start-art">🎒⚡</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.195')}</div><h1>트레이너 로그인</h1><p>관리자 시작 확인 완료 · 사용자 ID별로 독립 기록을 불러옵니다.</p><form class="qform trainer-login" onsubmit="loginUser(event)"><label for="trainerId">사용자 ID</label><select id="trainerId" name="trainerId" class="qentry" required>${choices.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (@${esc(u.id)})</option>`).join('')}</select><label for="loginPin">로그인 비밀번호</label><input class="qentry" name="loginPin" id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4~8자리" required><label class="remember-control"><input type="checkbox" name="rememberDevice" checked><span>이 기기에서 30일 동안 로그인 유지<small>선택하지 않아도 현재 탭의 새로고침은 유지됩니다. 가족 공용 기기라면 해제하세요.</small></span></label><button type="submit" class="modal-btn">게임 시작</button></form><p class="pin-help">계정 전환/로그아웃 시 로그인 상태가 삭제됩니다. 관리자 메뉴는 항상 별도 인증이 필요합니다.</p></section>`;
+ return `<section class="start-screen" aria-label="계정 로그인"><div class="start-art">🎒⚡</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.197')}</div><h1>트레이너 로그인</h1><p>관리자 시작 확인 완료 · 사용자 ID별로 독립 기록을 불러옵니다.</p><form class="qform trainer-login" onsubmit="loginUser(event)"><label for="trainerId">사용자 ID</label><select id="trainerId" name="trainerId" class="qentry" required>${choices.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (@${esc(u.id)})</option>`).join('')}</select><label for="loginPin">로그인 비밀번호</label><input class="qentry" name="loginPin" id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4~8자리" required><label class="remember-control"><input type="checkbox" name="rememberDevice" checked><span>이 기기에서 30일 동안 로그인 유지<small>선택하지 않아도 현재 탭의 새로고침은 유지됩니다. 가족 공용 기기라면 해제하세요.</small></span></label><button type="submit" class="modal-btn">게임 시작</button></form><p class="pin-help">계정 전환/로그아웃 시 로그인 상태가 삭제됩니다. 관리자 메뉴는 항상 별도 인증이 필요합니다.</p></section>`;
 }
 // Compact offline SVG icons: easy to tell the five destinations apart, even for young children.
 // Same icons on phone and tablet. Calendar numeral follows the local day on re-render.
