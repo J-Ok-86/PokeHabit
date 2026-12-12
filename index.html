@@ -14143,7 +14143,7 @@ function manager199Tips(){
    '연속 완료·재도전 보상은 직접 받아야 포인트와 경험치가 들어와. 보상함에서 잊지 말고 받자.','reward','보상함으로 이동','🎁 특별 보상 '+pendingRewards.length+'개 기다려요'));
  if(typeof top3UnclaimedDays==='function'){
   const oldTop=top3UnclaimedDays();if(oldTop.length)tips.push(manager199Card('top3claims',95,'🎯',`어제까지의 TOP 3 보상 ${oldTop.length}일분을 확인하자`,
-   `완료한 목표의 보상은 다음 날 확인하고 수령할 수 있어. 미수령 ${oldTop.length}일분의 보상 기록이 남아 있으니 기존 TOP 3 보상 메뉴에서 확인해 줘.`, 'top3','TOP 3 보상 보기'));
+   `완료한 목표의 보상은 다음 날 확인하고 수령할 수 있어. 미수령 ${oldTop.length}일분의 보상 기록이 남아 있으니 기존 TOP 3 보상 메뉴에서 확인해 줘.`, 'top3claim','TOP 3 보상 받기'));
  }
  const todayTop=data.top3Days?.[k];
  if(todayTop?.confirmedAt&&Array.isArray(todayTop.items)&&todayTop.items.length){
@@ -14270,6 +14270,7 @@ function manager199Go(action){
  if(action==='draw'){setScreen('draw');return;}
  if(action==='training'){openBuddyTraining();return;}
  if(action==='top3'){screen='home';render();requestAnimationFrame(()=>document.querySelector('.top3-card')?.scrollIntoView({block:'start',behavior:'smooth'}));return;}
+ if(action==='top3claim'){screen='home';render();requestAnimationFrame(()=>{const card=document.getElementById('top3RewardClaim');if(card)card.scrollIntoView({block:'center',behavior:'smooth'});else document.getElementById('rewardCenter')?.scrollIntoView({block:'start',behavior:'smooth'});});return;}
  if(action==='dex'){setScreen('dex');return;}
  if(action==='log'||action==='thought'){openTodayTimeLog();return;}
  if(action==='notes'){showCalendarNote(day());return;}
@@ -18383,7 +18384,7 @@ function top3ClaimRewards(){
 
 // Integrate into original view builders while retaining app navigation/layout.
 const __top3Home=renderHome;
-renderHome=function(){const raw=__top3Home();return raw.replace('<div class="home-quest-list-label">',top3Card()+'<div class="home-quest-list-label">').replace('<p class="reward-explain">첫 시작 선물',top3ClaimCard()+'<p class="reward-explain">첫 시작 선물');};
+renderHome=function(){const raw=__top3Home();return raw.replace('<div class="home-quest-list-label">',top3Card()+'<div class="home-quest-list-label">').replace('<div class="smart197-reward-intro">',top3ClaimCard()+'<div class="smart197-reward-intro">');};
 const __top3DayDetails=renderDayDetails;
 renderDayDetails=function(k){const raw=__top3DayDetails(k);return top3DaySummary(k)+raw;};
 const __top3Calendar=renderCalendar;
