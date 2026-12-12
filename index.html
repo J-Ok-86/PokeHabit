@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f1f7ff"><title>PokéRoutine v1.7.202 | 포켓몬 트레이닝 RPG</title><meta name="description" content="매일의 퀘스트로 포인트를 모아 포켓몬을 포획하고 도감을 채우는 비공식 개인용 웹앱"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#f1f7ff"><title>PokéRoutine v1.7.203 | 포켓몬 트레이닝 RPG</title><meta name="description" content="매일의 퀘스트로 포인트를 모아 포켓몬을 포획하고 도감을 채우는 비공식 개인용 웹앱"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" href="./icons/icon-192.png">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
 :root{color-scheme:dark;--bg:#061126;--card:#102344;--card2:#182e53;--line:#314465;--cream:#f4f6fb;--sub:#a5b8d5;--gold:#ffc955;--blue:#65b5ff;--green:#5ee5b4;--rose:#ff86ba}
@@ -8668,6 +8668,17 @@ function saveAchievementBonusToggle(event){
 }
 function cleanQuestSnapshot(q){return {id:String(q.id||'').slice(0,100),title:String(q.title||'').slice(0,45),category:String(q.category||'기타').slice(0,25),goal:String(q.goal??((q.mins||10)+'분')).slice(0,90),mins:boundedNumber(q.mins,999),limitMinutes:Math.min(240,Math.max(1,Number(q.limitMinutes)||10)),rewardOverride:cleanQuestReward(q.rewardOverride),xpOverride:cleanQuestXp(q.xpOverride),questType:questType(q),weekdays:questWeekdays(q),eventChance:questChance(q),startDate:validNoteDay(q.startDate)?q.startDate:'',endDate:validNoteDay(q.endDate)?q.endDate:'',recordMode:achievementMode(q),recordUnit:achievementUnit(q),recordTemplateId:smartTemplateId(q)}}
 function auditQuest(action,id,before,after){data.questEvents.push({at:new Date().toISOString(),action,id,before:before?cleanQuestSnapshot(before):null,after:after?cleanQuestSnapshot(after):null})}
+// v1.7.203: Initialize item tables BEFORE account JSON is cleaned during startup.
+const EVO201_ITEMS=[['불꽃의돌','🔥'],['물의돌','💧'],['천둥의돌','⚡'],['리프의돌','🍃'],['달의돌','🌙'],['태양의돌','☀️'],['빛의돌','✨'],['각성의돌','🌅'],['얼음의돌','❄️'],['왕의징표석','👑'],['메탈코트','🛡️'],['용의비늘','🐉'],['업그레이드','💾'],['영계의천','👻'],['심해의이빨','🦷'],['심해의비늘','🐚'],['예리한손톱','🗡️'],['프로텍터','🪨'],['에레키부스터','🔋'],['마그마부스터','🌋'],['예리한이빨','🦈'],['괴상한패치','📀']].map(([name,emoji])=>({name,emoji}));
+const EVO201_ITEM_NAMES=new Set(EVO201_ITEMS.map(x=>x.name));
+const EVO201_BADGE_STEPS=[1,5,10,15,22];
+const EVO202_BADGE_POINTS={1:100,5:500,10:1500,15:3000,22:10000};
+const EVO202_DEFAULT={baseChance:5,guaranteeAfter:10};
+const EVO202_TIERS={
+ common:new Set(['불꽃의돌','물의돌','천둥의돌','리프의돌','달의돌','태양의돌','빛의돌','각성의돌','얼음의돌']),
+ rare:new Set(['왕의징표석','메탈코트','용의비늘','업그레이드','영계의천','심해의이빨','심해의비늘','예리한손톱','예리한이빨']),
+ special:new Set(['프로텍터','에레키부스터','마그마부스터','괴상한패치'])
+};
 function cleanBackup(v){
  if(v&&v.app==='PokeRoutine'&&v.data)v=v.data;
  if(!validData(v))throw new Error('포켓몬 루틴 백업 형식이 아닙니다.');
@@ -15452,10 +15463,31 @@ function loginUser(e){
 async function logoutUser(){if(!(await appConfirm('현재 계정에서 로그아웃하고 계정을 전환할까요? 자동 저장 OFF라면 JSON 백업이 필요합니다.')))return;
  if(settings.autoSave)saveRegistry(true);
  clearRememberedLogin();clearCaptureTimers();currentUserId=null;data=DEFAULT();data.rules=registry.rules;adminUnlocked=false;screen='home';modal=null;nativeAlarmLastSnapshot='';render();}
+// v1.7.203: Emergency export never calls cleanRegistry, DEFAULT, or saveRegistry.
+// It preserves raw storage bytes verbatim so a later repair never overwrites the source.
+function recovery203DownloadRaw(){
+ const keys=[MULTI_KEY,UNDO_KEY,KEY];const entries={};
+ try{for(const k of keys){const raw=localStorage.getItem(k);if(raw!==null)entries[k]=raw;}}catch(err){appAlert('기기 저장소에 접근할 수 없습니다: '+String(err.message||err));return;}
+ if(!Object.keys(entries).length){appAlert('이 브라우저 저장소에서 기존 기록을 찾지 못했습니다. JSON 파일이나 내부 백업 이력을 확인하세요.');return;}
+ const payload={kind:'PokeHabit-Raw-Recovery',createdAt:new Date().toISOString(),values:entries};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='PokeHabit-original-storage-recovery-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+async function recovery203DownloadSnapshot(){
+ try{
+  await prSafetyQueue;
+  const backups=(await prSafetyRecords()).filter(x=>x.kind!=='export'&&prSafetyValid(x.raw)).sort((a,b)=>String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+  if(!backups.length){appAlert('이 기기의 내부 안전 백업이 없습니다. 원본 저장 데이터나 별도 JSON 파일을 확인하세요.');return;}
+  const backup=backups[0],blob=new Blob([backup.raw],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='PokeHabit-internal-backup-'+String(backup.createdAt||'unknown').slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+  appAlert('최신 유효 내부 백업 다운로드를 요청했습니다. 다운로드 폴더에서 파일을 확인하세요.');
+ }catch(err){appAlert('내부 백업 조회 실패: '+String(err.message||err));}
+}
+function recovery203Button(){return `<div style="margin:15px auto;max-width:480px;padding:12px;border:1px solid #bd9460;border-radius:12px;background:#332617;color:#fff9e8;text-align:center"><div style="font-size:13px;line-height:1.6">🛟 기록이 비어 보이나요? 초기화·재설치 전에 원본을 먼저 보관하세요.</div><button type="button" onclick="recovery203DownloadRaw()" style="min-height:44px;margin-top:9px;padding:10px 14px;border:0;border-radius:9px;background:#fff1b5;color:#302414;font-weight:800;cursor:pointer">기기 원본 저장 데이터 내려받기 (변경 없음)</button><button type="button" onclick="recovery203DownloadSnapshot()" style="min-height:44px;margin-top:9px;padding:10px 14px;border:1px solid #fff1b5;border-radius:9px;background:transparent;color:#fff1b5;font-weight:800;cursor:pointer">내부 안전 백업 내려받기</button></div>`;}
 function renderStartScreen(){
- if(!startUnlocked)return renderOldStartScreen();
+ if(!startUnlocked)return renderOldStartScreen()+recovery203Button();
  const choices=Object.values(registry.users).filter(u=>u.enabled).sort((a,b)=>a.id.localeCompare(b.id));
- return `<section class="start-screen" aria-label="계정 로그인"><div class="start-art">🎒⚡</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.201')}</div><h1>트레이너 로그인</h1><p>관리자 시작 확인 완료 · 사용자 ID별로 독립 기록을 불러옵니다.</p><form class="qform trainer-login" onsubmit="loginUser(event)"><label for="trainerId">사용자 ID</label><select id="trainerId" name="trainerId" class="qentry" required>${choices.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (@${esc(u.id)})</option>`).join('')}</select><label for="loginPin">로그인 비밀번호</label><input class="qentry" name="loginPin" id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4~8자리" required><label class="remember-control"><input type="checkbox" name="rememberDevice" checked><span>이 기기에서 30일 동안 로그인 유지<small>선택하지 않아도 현재 탭의 새로고침은 유지됩니다. 가족 공용 기기라면 해제하세요.</small></span></label><button type="submit" class="modal-btn">게임 시작</button></form><p class="pin-help">계정 전환/로그아웃 시 로그인 상태가 삭제됩니다. 관리자 메뉴는 항상 별도 인증이 필요합니다.</p></section>`;
+ return `<section class="start-screen" aria-label="계정 로그인"><div class="start-art">🎒⚡</div><div class="eyebrow">POKÉROUTINE · ${((document.title.match(/v\d+\.\d+\.\d+/)||[])[0]||'v1.7.201')}</div><h1>트레이너 로그인</h1><p>관리자 시작 확인 완료 · 사용자 ID별로 독립 기록을 불러옵니다.</p><form class="qform trainer-login" onsubmit="loginUser(event)"><label for="trainerId">사용자 ID</label><select id="trainerId" name="trainerId" class="qentry" required>${choices.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (@${esc(u.id)})</option>`).join('')}</select><label for="loginPin">로그인 비밀번호</label><input class="qentry" name="loginPin" id="loginPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off" placeholder="4~8자리" required><label class="remember-control"><input type="checkbox" name="rememberDevice" checked><span>이 기기에서 30일 동안 로그인 유지<small>선택하지 않아도 현재 탭의 새로고침은 유지됩니다. 가족 공용 기기라면 해제하세요.</small></span></label><button type="submit" class="modal-btn">게임 시작</button></form><p class="pin-help">계정 전환/로그아웃 시 로그인 상태가 삭제됩니다. 관리자 메뉴는 항상 별도 인증이 필요합니다.</p>${recovery203Button()}</section>`;
 }
 // Compact offline SVG icons: easy to tell the five destinations apart, even for young children.
 // Same icons on phone and tablet. Calendar numeral follows the local day on re-render.
@@ -15894,16 +15926,7 @@ function trainSpecial(from,to,kind){const arr=TRAIN_EVOLUTIONS[from]||[];arr.pus
  [361,478,'각성의돌']
 ].forEach(x=>trainSpecial(...x));
 // v1.7.202 · QUEST-ONLY evolution item collection. No retroactive item grants.
-const EVO201_ITEMS=[['불꽃의돌','🔥'],['물의돌','💧'],['천둥의돌','⚡'],['리프의돌','🍃'],['달의돌','🌙'],['태양의돌','☀️'],['빛의돌','✨'],['각성의돌','🌅'],['얼음의돌','❄️'],['왕의징표석','👑'],['메탈코트','🛡️'],['용의비늘','🐉'],['업그레이드','💾'],['영계의천','👻'],['심해의이빨','🦷'],['심해의비늘','🐚'],['예리한손톱','🗡️'],['프로텍터','🪨'],['에레키부스터','🔋'],['마그마부스터','🌋'],['예리한이빨','🦈'],['괴상한패치','📀']].map(([name,emoji])=>({name,emoji}));
-const EVO201_ITEM_NAMES=new Set(EVO201_ITEMS.map(x=>x.name));
-const EVO201_BADGE_STEPS=[1,5,10,15,22];
-const EVO202_BADGE_POINTS={1:100,5:500,10:1500,15:3000,22:10000};
-const EVO202_DEFAULT={baseChance:5,guaranteeAfter:10};
-const EVO202_TIERS={
- common:new Set(['불꽃의돌','물의돌','천둥의돌','리프의돌','달의돌','태양의돌','빛의돌','각성의돌','얼음의돌']),
- rare:new Set(['왕의징표석','메탈코트','용의비늘','업그레이드','영계의천','심해의이빨','심해의비늘','예리한손톱','예리한이빨']),
- special:new Set(['프로텍터','에레키부스터','마그마부스터','괴상한패치'])
-};
+
 function evo202Rules(){const raw=data?.rules?.evolutionDrop||{};const b=Number(raw.baseChance),g=Number(raw.guaranteeAfter);return {baseChance:Number.isInteger(b)&&b>=1&&b<=50?b:5,guaranteeAfter:Number.isInteger(g)&&g>=5&&g<=30?g:10};}
 function evo202Chance(misses,rules=evo202Rules()){
  if(misses>=rules.guaranteeAfter)return 100;
